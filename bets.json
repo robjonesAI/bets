@@ -1,0 +1,19 @@
+{
+  "bets": [
+    {
+      "id": "2026-12-21-ne-kc-sgp",
+      "title": "3-leg SGP",
+      "stake": 10,
+      "odds": "+1722",
+      "toWin": 172.23,
+      "games": [
+        {"league": "nfl", "event": "401873139", "away": "NE", "home": "KC", "name": "Patriots @ Chiefs", "start": "2026-12-22T01:15:00Z"}
+      ],
+      "legs": [
+        {"name": "Walker TD", "kind": "td", "team": "KC", "player": "Walker", "game": 0},
+        {"name": "Stevenson TD", "kind": "td", "team": "NE", "player": "Stevenson", "game": 0},
+        {"name": "Kelce TD", "kind": "td", "team": "KC", "player": "Kelce", "game": 0}
+      ]
+    }
+  ]
+}
