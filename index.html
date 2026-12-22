@@ -62,7 +62,7 @@ const ICON = {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = v => "$" + (Math.round(v * 100) / 100).toFixed(2);
 const time = ms => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(":00", "");
-const dayKey = ms => new Date(ms).toLocaleDateString("en-CA");
+const dayKey = ms => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 // One box-score value for a player: column `label` of stat group `group`, or the sum over every group but passing.
 function statOf(box, team, player, group, label) {
@@ -146,8 +146,8 @@ async function refresh() {
     const bets = data.bets ?? [];
     const cards = await Promise.all(bets.map(async b => card(b, await Promise.all(b.games.map(gm => game(gm).catch(() => null))))));
     const today = dayKey(Date.now());
-    // Settled bets stay until the day after their last game, then drop off.
-    const open = cards.filter(c => !c.done), recent = cards.filter(c => c.done && (dayKey(c.last) >= today || Date.now() - c.last < 12 * 3600000));
+    // Settled bets drop off at midnight Eastern after their last game ends (about 3 hours after kickoff).
+    const open = cards.filter(c => !c.done), recent = cards.filter(c => c.done && dayKey(c.last + 3 * 3600000) >= today);
     const settled = recent.filter(c => !c.lost), lost = recent.filter(c => c.lost);
     const list = document.getElementById("list");
     list.innerHTML = (!open.length && !settled.length ? '<div class="empty">No open bets.<br>Send a slip to Claude.</div>' : "")
