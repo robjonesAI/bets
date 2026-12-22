@@ -81,6 +81,11 @@ function grade(leg, g, box) {
     const me = leg.team === g.away ? g.as : g.hs, them = leg.team === g.away ? g.hs : g.as;
     return { s: fin ? (me > them ? "hit" : "dead") : "live", v: me + "-" + them };
   }
+  if (leg.kind === "manual") return { s: "live", v: "Ask Claude" };
+  if (leg.kind === "spread") {
+    const me = leg.team === g.away ? g.as : g.hs, them = leg.team === g.away ? g.hs : g.as;
+    return { s: fin ? (me - them + leg.line > 0 ? "hit" : "dead") : "live", v: me + "-" + them };
+  }
   if (leg.kind === "total") {
     const sum = g.as + g.hs, over = leg.side !== "under";
     return { s: over ? (sum > leg.line ? "hit" : fin ? "dead" : "live") : (sum > leg.line ? "dead" : fin ? "hit" : "live"), v: sum + " of " + leg.show, p: Math.min(1, sum / Math.ceil(leg.line + 0.01)) };
