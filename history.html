@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1116">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Bet history</title>
+<title>Past bets</title>
 <style>
   :root { --bg:#0E1116; --card:#171B22; --line:#232933; --ink:#EEF2F7; --gray:#9AA3AD; --hit:#34C759; --dead:#FF6B5E; --warn:#F0B94A; }
   * { box-sizing:border-box; }
@@ -26,7 +26,7 @@
 </style>
 </head>
 <body>
-<header><h1>History</h1><a href="./">Open bets</a></header>
+<header><h1>Past bets</h1><a href="./">Open bets</a></header>
 <main id="main"><div class="empty">Loading…</div></main>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
