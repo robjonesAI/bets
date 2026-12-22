@@ -38,15 +38,16 @@
           "kind": "ml",
           "team": "M-OH",
           "game": 0,
-          "result": "pending",
-          "value": "21-9"
+          "result": "hit",
+          "value": "28-9"
         },
         {
           "name": "Georgia Southern ML",
           "kind": "ml",
           "team": "GASO",
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         },
         {
           "name": "Washington ML",
