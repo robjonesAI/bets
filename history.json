@@ -1,0 +1,106 @@
+{
+  "bets": [
+    {
+      "id": "2026-12-21-ne-kc-sgp",
+      "title": "TD SGP",
+      "stake": 10,
+      "odds": "+1722",
+      "toWin": 172.23,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873139",
+          "away": "NE",
+          "home": "KC",
+          "name": "Patriots @ Chiefs",
+          "start": "2026-12-22T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Walker TD",
+          "kind": "td",
+          "team": "KC",
+          "player": "Walker",
+          "game": 0,
+          "result": "hit",
+          "value": "2 TD"
+        },
+        {
+          "name": "Stevenson TD",
+          "kind": "td",
+          "team": "NE",
+          "player": "Stevenson",
+          "game": 0,
+          "result": "miss",
+          "value": "0 TD"
+        },
+        {
+          "name": "Kelce TD",
+          "kind": "td",
+          "team": "KC",
+          "player": "Kelce",
+          "game": 0,
+          "result": "miss",
+          "value": "0 TD"
+        }
+      ],
+      "result": "lost",
+      "profit": -10,
+      "final": true
+    },
+    {
+      "id": "2026-12-21-ne-kc-sgp2",
+      "title": "Chiefs SGP",
+      "stake": 10,
+      "odds": "+2151",
+      "toWin": 215.14,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873139",
+          "away": "NE",
+          "home": "KC",
+          "name": "Patriots @ Chiefs",
+          "start": "2026-12-22T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Chiefs -6.5",
+          "kind": "spread",
+          "team": "KC",
+          "line": -6.5,
+          "game": 0,
+          "result": "miss",
+          "value": "20-23"
+        },
+        {
+          "name": "Henry TD",
+          "kind": "td",
+          "team": "NE",
+          "player": "Henry",
+          "game": 0,
+          "result": "hit",
+          "value": "1 TD"
+        },
+        {
+          "name": "Mahomes 2+ TD",
+          "kind": "stat",
+          "team": "KC",
+          "player": "Mahomes",
+          "group": "passing",
+          "label": "TD",
+          "need": 2,
+          "show": "1.5",
+          "game": 0,
+          "result": "miss",
+          "value": "0 TD"
+        }
+      ],
+      "result": "lost",
+      "profit": -10,
+      "final": true
+    }
+  ]
+}
