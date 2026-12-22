@@ -41,6 +41,10 @@
   .score { color: var(--gray); font-size: 13px; padding: 6px 0 8px; }
   .empty { text-align:center; color: var(--gray); padding: 60px 20px; font-size: 16px; }
   .settled h2 { font-size: 15px; color: var(--gray); font-weight: 600; margin: 24px 4px 10px; }
+  .lost { display:flex; align-items:center; gap:10px; background:var(--card); border-radius:14px; padding:10px 14px; margin-bottom:8px; }
+  .lost .tag { color:var(--dead); font-size:13px; font-weight:700; }
+  .lost .why { color:var(--gray); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lost .amt { color:var(--dead); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
   .err { color: var(--dead); font-size: 13px; margin: 0 4px 12px; }
 </style>
 </head>
@@ -111,9 +115,16 @@ const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >>
 function card(bet, games) {
   const res = bet.legs.map(l => { const g = games[l.game ?? 0]; return { ...grade(l, g, g?.box), team: l.team ?? (l.kind === "total" ? "TOT" : ""), color: l.team ? g?.colors?.[l.team] : null }; });
   const hits = res.filter(r => r.s === "hit").length, dead = res.some(r => r.s === "dead"), all = hits === res.length;
-  const hero = dead ? "Dead" : all ? "Cashed" : hits + " of " + res.length;
-  const heroColor = dead ? "var(--dead)" : all ? "var(--hit)" : "var(--ink)";
-  const pay = dead ? ["Lost", money(bet.stake)] : all ? ["Won", money(bet.toWin)] : ["To win", money(bet.toWin)];
+  // A lost bet leaves the open bets at once: one small line, until the day after the game that lost it.
+  if (dead) {
+    const lostAt = bet.legs.flatMap((l, i) => res[i].s === "dead" ? [games[l.game ?? 0]?.at || Date.parse(bet.games[l.game ?? 0]?.start) || 0] : []);
+    const why = bet.legs.filter((l, i) => res[i].s === "dead").map(l => l.name).join(", ");
+    return { lost: true, done: true, last: Math.min(...lostAt),
+      html: `<div class="lost"><span class="tag">LOST</span><div class="mid"><div class="name">${esc(bet.title)}</div><div class="why">Missed: ${esc(why)}</div></div><span class="amt">-${money(bet.stake)}</span></div>` };
+  }
+  const hero = all ? "Cashed" : hits + " of " + res.length;
+  const heroColor = all ? "var(--hit)" : "var(--ink)";
+  const pay = all ? ["Won", money(bet.toWin)] : ["To win", money(bet.toWin)];
   const live = games.find(g => g?.state === "in") ?? games.find(g => g?.state === "pre") ?? games[games.length - 1];
   const score = games.length === 1 && live ? (live.state === "pre" ? (bet.games[0].name + " · " + time(live.at)) : live.away + " " + live.as + "  " + live.home + " " + live.hs + " · " + (live.state === "post" ? "Final" : live.detail)) : "";
   const lights = res.map(r => `<span style="background:${r.s === "hit" ? "var(--hit)" : r.s === "dead" ? "var(--dead)" : r.s === "live" ? "#2F4E73" : "var(--track)"}"></span>`).join("");
@@ -122,7 +133,7 @@ function card(bet, games) {
     const bar = r.p != null ? `<div class="bar"><i style="width:${Math.max(3, Math.round(r.p * 100))}%;background:${r.s === "hit" ? "var(--hit)" : r.s === "dead" ? "var(--dead)" : "var(--live)"}"></i></div>` : "";
     return `<div class="leg ${r.s}">${chip}<div class="mid"><div class="name">${esc(bet.legs[i].name)}</div>${bar}</div><span class="val">${esc(r.v || (r.s === "pre" ? "Not started" : ""))}</span>${ICON[r.s]}</div>`;
   }).join("");
-  return { done: games.every(g => g?.state === "post") || dead, last: Math.max(...games.map(g => g?.at ?? 0)),
+  return { done: games.every(g => g?.state === "post"), last: Math.max(...games.map(g => g?.at ?? 0)),
     html: `<section class="card"><div class="top"><div><div class="lbl">${esc(bet.title)}</div><div class="hero" style="color:${heroColor}">${hero}</div></div>
       <div class="money"><div class="lbl">${pay[0]}</div><b>${pay[1]}</b><div class="sub">Stake ${money(bet.stake)} · ${esc(bet.odds)}</div></div></div>
       <div class="lights">${lights}</div>${score ? `<div class="score">${esc(score)}</div>` : ""}${legs}</section>` };
@@ -136,10 +147,12 @@ async function refresh() {
     const cards = await Promise.all(bets.map(async b => card(b, await Promise.all(b.games.map(gm => game(gm).catch(() => null))))));
     const today = dayKey(Date.now());
     // Settled bets stay until the day after their last game, then drop off.
-    const open = cards.filter(c => !c.done), settled = cards.filter(c => c.done && dayKey(c.last) >= today || c.done && Date.now() - c.last < 12 * 3600000);
+    const open = cards.filter(c => !c.done), recent = cards.filter(c => c.done && (dayKey(c.last) >= today || Date.now() - c.last < 12 * 3600000));
+    const settled = recent.filter(c => !c.lost), lost = recent.filter(c => c.lost);
     const list = document.getElementById("list");
-    list.innerHTML = !open.length && !settled.length ? '<div class="empty">No open bets.<br>Send a slip to Claude.</div>'
-      : open.map(c => c.html).join("") + (settled.length ? `<div class="settled"><h2>Settled</h2>${settled.map(c => c.html).join("")}</div>` : "");
+    list.innerHTML = (!open.length && !settled.length ? '<div class="empty">No open bets.<br>Send a slip to Claude.</div>' : "")
+      + open.map(c => c.html).join("") + (settled.length ? `<div class="settled"><h2>Settled</h2>${settled.map(c => c.html).join("")}</div>` : "")
+      + (lost.length ? `<div class="settled"><h2>Lost</h2>${lost.map(c => c.html).join("")}</div>` : "");
     document.getElementById("upd").textContent = "Updated " + time(Date.now());
   } catch (e) { err.textContent = "Couldn't refresh: " + e.message; }
 }
