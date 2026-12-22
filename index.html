@@ -18,6 +18,8 @@
   header { display:flex; align-items:baseline; justify-content:space-between; margin: 8px 4px 16px; }
   h1 { font-size: 28px; margin: 0; font-weight: 700; }
   .upd { color: var(--gray); font-size: 13px; }
+  .past { display:flex; justify-content:space-between; align-items:center; background:var(--card); border-radius:22px; padding:16px; margin-top:14px; color:var(--ink); font-size:16px; font-weight:600; text-decoration:none; }
+  .past span { color:var(--gray); font-weight:400; font-size:14px; }
   .card { background:var(--card); border-radius: 22px; padding: 16px 16px 8px; margin-bottom: 14px; }
   .top { display:flex; justify-content:space-between; align-items:flex-end; }
   .lbl { color: var(--gray); font-size: 13px; }
@@ -52,6 +54,7 @@
 <header><h1>Bets</h1><span class="upd" id="upd"></span></header>
 <div id="err" class="err"></div>
 <main id="list"><div class="empty">Loading…</div></main>
+<a class="past" href="history.html">Past bets<span>Wins and losses ›</span></a>
 <script>
 const ICON = {
   hit: '<svg class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#34C759"/><path d="M6 10.5l2.6 2.6L14 7.7" stroke="#0E1116" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',

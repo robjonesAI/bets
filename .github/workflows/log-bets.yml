@@ -1,0 +1,30 @@
+name: Log bet results
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    paths: [bets.json, "scripts/**", .github/workflows/log-bets.yml]
+permissions:
+  contents: write
+concurrency:
+  group: log-bets-${{ github.ref }}
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test scripts/log-bets.test.mjs
+      - id: grade
+        run: node scripts/log-bets.mjs
+      - name: Save history
+        if: ${{ !cancelled() && steps.grade.outcome != 'skipped' }}
+        run: |
+          git add history.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Log bet results"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

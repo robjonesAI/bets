@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Past bets</title>
+<style>
+  :root { --bg:#0E1116; --card:#171B22; --line:#232933; --ink:#EEF2F7; --gray:#9AA3AD; --hit:#34C759; --dead:#FF6B5E; --warn:#F0B94A; }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; max-width:560px; background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Pro Rounded",system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+    padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  header { display:flex; align-items:baseline; justify-content:space-between; margin:8px 4px 16px; }
+  h1 { font-size:28px; margin:0; } h2 { font-size:15px; color:var(--gray); font-weight:600; margin:24px 4px 10px; }
+  a { color:#6FA8EE; font-size:15px; text-decoration:none; }
+  .card { background:var(--card); border-radius:22px; padding:16px; margin-bottom:14px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .lbl { color:var(--gray); font-size:13px; } .big { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line); font-size:15px; }
+  .row:first-child { border-top:0; } .row span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .top { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; } .top b { font-size:18px; display:block; } .top div:last-child { text-align:right; }
+  .won,.hit { color:var(--hit); } .lost,.miss { color:var(--dead); } .check { color:var(--warn); } .open,.pending,.push { color:var(--gray); }
+  .note { color:var(--warn); font-size:13px; padding-bottom:8px; }
+  .empty { text-align:center; color:var(--gray); padding:60px 20px; }
+</style>
+</head>
+<body>
+<header><h1>Past bets</h1><a href="./">Open bets</a></header>
+<main id="main"><div class="empty">Loading…</div></main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const money = v => "$" + Math.abs(v).toFixed(2), signed = v => (v < 0 ? "-" : v > 0 ? "+" : "") + money(v);
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "n/a";
+const WORD = { won:"Won", lost:"Lost", push:"Push", open:"Open", check:"Needs a look", hit:"Hit", miss:"Missed", pending:"Pending" };
+const TYPE = l => l.kind === "td" ? "Anytime TD" : l.kind === "ml" ? "Moneyline" : l.kind === "spread" ? "Spread" : l.kind === "total" ? "Game total"
+  : l.kind === "stat" ? l.group[0].toUpperCase() + l.group.slice(1) + (l.label === "TD" ? " TDs" : " yards") : "Other";
+function show(bets) {
+  const count = r => bets.filter(b => b.result === r).length;
+  const done = bets.filter(b => ["won", "lost", "push"].includes(b.result));
+  const staked = done.reduce((s, b) => s + b.stake, 0), profit = done.reduce((s, b) => s + b.profit, 0);
+  const graded = bets.flatMap(b => b.legs).filter(l => l.result === "hit" || l.result === "miss"), hits = graded.filter(l => l.result === "hit").length;
+  const oneOff = bets.filter(b => b.result === "lost" && b.final && b.legs.length > 1 && b.legs.filter(l => l.result === "miss").length === 1).length;
+  const types = {};
+  for (const l of graded) { const t = types[TYPE(l)] ??= [0, 0]; t[1]++; if (l.result === "hit") t[0]++; }
+  const stat = (label, v, cls = "") => `<div><div class="lbl">${label}</div><div class="big ${cls}">${v}</div></div>`;
+  document.getElementById("main").innerHTML = !bets.length ? '<div class="empty">No bets logged yet.</div>' :
+    `<section class="card stats">${stat("Record", count("won") + "-" + count("lost") + (count("push") ? "-" + count("push") : ""))}
+      ${stat("Profit", signed(profit), profit < 0 ? "lost" : profit > 0 ? "won" : "")}${stat("Staked", money(staked))}${stat("Return", staked ? (profit > 0 ? "+" : "") + pct(profit, staked) : "n/a")}
+      ${stat("Legs hit", hits + " of " + graded.length)}${stat("Lost by one leg", oneOff)}</section>` +
+    (graded.length ? `<h2>By leg type</h2><section class="card">${Object.entries(types).sort((a, b) => b[1][1] - a[1][1]).map(([t, [h, n]]) =>
+      `<div class="row"><span>${esc(t)}</span><span>${h} of ${n} · ${pct(h, n)}</span></div>`).join("")}</section>` : "") +
+    `<h2>Every bet</h2>` + bets.map(b => `<section class="card"><div class="top"><div><b>${esc(b.title)}</b><span class="lbl">${esc(b.games.map(g => g.name).join(", "))}<br>${
+      new Date(b.games[0].start).toLocaleDateString([], { month:"short", day:"numeric", year:"numeric" })} · ${money(b.stake)} at ${esc(b.odds)}</span></div>
+      <div><b class="${b.result}">${WORD[b.result]}</b><span class="lbl">${["won", "lost", "push"].includes(b.result) ? signed(b.profit) : "To win " + money(b.toWin)}</span></div></div>
+      ${b.legs.map(l => { const r = l.result ?? "pending"; return `<div class="row"><span>${esc(l.name)}</span><span class="${r}">${l.value ? esc(l.value) + " · " : ""}${WORD[r]}</span></div>${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}`; }).join("")}</section>`).join("");
+}
+// Read from the repo itself: commits made by the logging Action do not republish this site.
+const get = async u => { const r = await fetch(u + "?t=" + Date.now(), { cache:"no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return (await r.json()).bets ?? []; };
+get("https://raw.githubusercontent.com/robjonesAI/bets/main/history.json").catch(() => get("history.json")).then(show)
+  .catch(e => { document.getElementById("main").innerHTML = `<div class="empty">Couldn't load history: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
