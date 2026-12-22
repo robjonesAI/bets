@@ -38,7 +38,8 @@
           "kind": "ml",
           "team": "M-OH",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         },
         {
           "name": "Georgia Southern ML",
