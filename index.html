@@ -192,7 +192,7 @@ async function refresh() {
   } catch (e) { err.textContent = "Couldn't refresh: " + e.message; }
 }
 // Saved to a Home Screen, the page can stay open for days. When a new design is published, load it, once per design.
-const mine = [document.querySelector("style").textContent, document.currentScript.textContent];
+const mine = [">" + document.querySelector("style").textContent + "</", ">" + document.currentScript.textContent + "</"];
 async function update() {
   try {
     const r = await fetch("index.html?t=" + Date.now(), { cache: "no-store" }), html = r.ok ? await r.text() : "";
