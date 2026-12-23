@@ -46,7 +46,7 @@
           "kind": "ml",
           "team": "GASO",
           "game": 1,
-          "result": "pending",
+          "result": "hit",
           "value": "21-13"
         },
         {
@@ -54,7 +54,8 @@
           "kind": "ml",
           "team": "WASH",
           "game": 2,
-          "result": "pending"
+          "result": "pending",
+          "value": "6-7"
         }
       ],
       "result": "open",
