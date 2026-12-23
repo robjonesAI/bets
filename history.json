@@ -38,7 +38,8 @@
           "kind": "ml",
           "team": "UL",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "7-3"
         },
         {
           "name": "Air Force ML",
