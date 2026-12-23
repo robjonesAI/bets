@@ -38,7 +38,7 @@
           "kind": "ml",
           "team": "UL",
           "game": 0,
-          "result": "pending",
+          "result": "hit",
           "value": "31-25"
         },
         {
@@ -46,7 +46,8 @@
           "kind": "ml",
           "team": "AFA",
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "10-0"
         },
         {
           "name": "Liberty ML",
