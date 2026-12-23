@@ -39,6 +39,13 @@
   .bar i { display:block; height:100%; border-radius:2px; background:var(--live); }
   .val { font-size: 15px; color: var(--gray); font-variant-numeric: tabular-nums; white-space:nowrap; }
   .hit .val { color: var(--hit); } .dead .val { color: var(--dead); }
+  .end { text-align:right; }
+  .pct { font-size: 17px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .end .pct + .val { font-size: 13px; }
+  .win { display:flex; align-items:center; gap:10px; margin: 10px 0 8px; }
+  .win .bar { flex:1; height:6px; border-radius:3px; margin:0; }
+  .win .bar i { border-radius:3px; }
+  .note { color: var(--gray); font-size: 13px; line-height: 1.4; margin: 0 4px; }
   .mark { width:20px; height:20px; flex:none; }
   .score { color: var(--gray); font-size: 13px; padding: 6px 0 8px; }
   .empty { text-align:center; color: var(--gray); padding: 60px 20px; font-size: 16px; }
@@ -54,7 +61,9 @@
 <header><h1>Bets</h1><span class="upd" id="upd"></span></header>
 <div id="err" class="err"></div>
 <main id="list"><div class="empty">Loading…</div></main>
+<p class="note" id="note" hidden>Win chances are estimates from ESPN's live odds, the betting line, the score and clock, and player season averages. Player legs don't account for injuries.</p>
 <a class="past" href="history.html">Past bets<span>Wins and losses ›</span></a>
+<script src="chance.js"></script>
 <script>
 const ICON = {
   hit: '<svg class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#34C759"/><path d="M6 10.5l2.6 2.6L14 7.7" stroke="#0E1116" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -111,11 +120,25 @@ async function game(gm) {
     as: +(side("away")?.score ?? 0), hs: +(side("home")?.score ?? 0), state: st.state ?? "pre", detail: st.shortDetail ?? "",
     at: Date.parse(c?.date ?? gm.start) || Date.parse(gm.start),
     colors: Object.fromEntries((c?.competitors ?? []).map(x => [x.team?.abbreviation, /^[0-9a-f]{6}$/i.test(x.team?.color ?? "") ? "#" + x.team.color : null])),
-    box: d.boxscore };
+    box: d.boxscore, league: gm.league ?? "nfl", ids: Object.fromEntries((c?.competitors ?? []).map(x => [x.team?.abbreviation, x.team?.id])),
+    win: est(() => Chance.read(d, gm.league ?? "nfl")) };
+}
+// Win chances are extra: if one can't be worked out, the board shows everything else as usual.
+const est = f => { try { return f() ?? null; } catch { return null; } };
+// Season stats for a team, fetched once per visit and only for player legs that are still open.
+function season(g, team) {
+  const id = g?.ids?.[team]; if (!id || g.state === "post") return null;
+  return cache[g.league + id] ??= fetch("https://site.api.espn.com/apis/site/v2/sports/football/" + g.league + "/teams/" + id + "/athletes/statistics?seasontype=2")
+    .then(r => { if (!r.ok) throw new Error("ESPN " + r.status); return r.json(); }).catch(() => { delete cache[g.league + id]; return null; });
+}
+async function load(bet) {
+  const games = await Promise.all(bet.games.map(gm => game(gm).catch(() => null)));
+  const stats = await Promise.all(bet.legs.map(l => l.player ? season(games[l.game ?? 0], l.team) : null));
+  return card(bet, games, stats);
 }
 const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 
-function card(bet, games) {
+function card(bet, games, stats) {
   const res = bet.legs.map(l => { const g = games[l.game ?? 0]; return { ...grade(l, g, g?.box), team: l.team ?? (l.kind === "total" ? "TOT" : ""), color: l.team ? g?.colors?.[l.team] : null }; });
   const hits = res.filter(r => r.s === "hit").length, dead = res.some(r => r.s === "dead"), all = hits === res.length;
   // A lost bet leaves the open bets at once: one small line, until the day after the game that lost it.
@@ -125,6 +148,13 @@ function card(bet, games) {
     return { lost: true, done: true, last: Math.min(...lostAt),
       html: `<div class="lost"><span class="tag">LOST</span><div class="mid"><div class="name">${esc(bet.title)}</div><div class="why">Missed: ${esc(why)}</div></div><span class="amt">-${money(bet.stake)}</span></div>` };
   }
+  const open = bet.legs.flatMap((l, i) => {
+    if (res[i].s === "hit") return [];
+    const at = l.game ?? 0, g = games[at], have = !l.player ? 0 : l.kind === "td" ? statOf(g?.box, l.team, l.player, null, "TD") : statOf(g?.box, l.team, l.player, l.group, l.label);
+    return [{ l, game: at, p: res[i].chance = est(() => Chance.leg(l, g?.win, stats[i], have)) }];
+  });
+  const chance = all ? null : est(() => Chance.bet(open, games.map(g => g?.win)));
+  const win = chance == null ? "" : `<div class="win"><span class="lbl">Win chance</span><div class="bar"><i style="width:${Math.max(2, Math.round(chance * 100))}%"></i></div><span class="pct">${esc(Chance.show(chance))}</span></div>`;
   const hero = all ? "Cashed" : hits + " of " + res.length;
   const heroColor = all ? "var(--hit)" : "var(--ink)";
   const pay = all ? ["Won", money(bet.toWin)] : ["To win", money(bet.toWin)];
@@ -134,12 +164,12 @@ function card(bet, games) {
   const legs = res.map((r, i) => {
     const chip = r.team ? `<span class="chip" style="background:${r.color ?? "#2A3038"};color:${r.color && lum(r.color) > 0.6 ? "#16202C" : "#fff"}">${esc(r.team)}</span>` : "";
     const bar = r.p != null ? `<div class="bar"><i style="width:${Math.max(3, Math.round(r.p * 100))}%;background:${r.s === "hit" ? "var(--hit)" : r.s === "dead" ? "var(--dead)" : "var(--live)"}"></i></div>` : "";
-    return `<div class="leg ${r.s}">${chip}<div class="mid"><div class="name">${esc(bet.legs[i].name)}</div>${bar}</div><span class="val">${esc(r.v || (r.s === "pre" ? "Not started" : ""))}</span>${ICON[r.s]}</div>`;
+    return `<div class="leg ${r.s}">${chip}<div class="mid"><div class="name">${esc(bet.legs[i].name)}</div>${bar}</div><div class="end">${r.chance != null ? `<div class="pct">${esc(Chance.show(r.chance))}</div>` : ""}<div class="val">${esc(r.v || (r.s === "pre" ? "Not started" : ""))}</div></div>${ICON[r.s]}</div>`;
   }).join("");
   return { done: games.every(g => g?.state === "post"), last: Math.max(...games.map(g => g?.at ?? 0)),
     html: `<section class="card"><div class="top"><div><div class="lbl">${esc(bet.title)}</div><div class="hero" style="color:${heroColor}">${hero}</div></div>
       <div class="money"><div class="lbl">${pay[0]}</div><b>${pay[1]}</b><div class="sub">Stake ${money(bet.stake)} · ${esc(bet.odds)}</div></div></div>
-      <div class="lights">${lights}</div>${score ? `<div class="score">${esc(score)}</div>` : ""}${legs}</section>` };
+      <div class="lights">${lights}</div>${win}${score ? `<div class="score">${esc(score)}</div>` : ""}${legs}</section>` };
 }
 
 async function refresh() {
@@ -147,7 +177,7 @@ async function refresh() {
   try {
     const data = await (await fetch("bets.json?t=" + Date.now(), { cache: "no-store" })).json();
     const bets = data.bets ?? [];
-    const cards = await Promise.all(bets.map(async b => card(b, await Promise.all(b.games.map(gm => game(gm).catch(() => null))))));
+    const cards = await Promise.all(bets.map(load));
     const today = dayKey(Date.now());
     // Settled bets drop off at midnight Eastern after their last game ends (about 3 hours after kickoff).
     const open = cards.filter(c => !c.done), recent = cards.filter(c => c.done && dayKey(c.last + 3 * 3600000) >= today);
@@ -156,6 +186,7 @@ async function refresh() {
     list.innerHTML = (!open.length && !settled.length ? '<div class="empty">No open bets.<br>Send a slip to Claude.</div>' : "")
       + open.map(c => c.html).join("") + (settled.length ? `<div class="settled"><h2>Settled</h2>${settled.map(c => c.html).join("")}</div>` : "")
       + (lost.length ? `<div class="settled"><h2>Lost</h2>${lost.map(c => c.html).join("")}</div>` : "");
+    document.getElementById("note").hidden = !list.querySelector(".pct");
     document.getElementById("upd").textContent = "Updated " + time(Date.now());
   } catch (e) { err.textContent = "Couldn't refresh: " + e.message; }
 }
