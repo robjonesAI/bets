@@ -54,13 +54,13 @@
           "kind": "ml",
           "team": "WASH",
           "game": 2,
-          "result": "pending",
-          "value": "38-23"
+          "result": "hit",
+          "value": "41-23"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 31.87,
+      "final": true
     },
     {
       "id": "2026-12-21-ne-kc-sgp",
