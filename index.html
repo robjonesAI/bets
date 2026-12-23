@@ -63,7 +63,8 @@
 <main id="list"><div class="empty">Loading…</div></main>
 <p class="note" id="note" hidden>Win chances are estimates from ESPN's live odds, the betting line, the score and clock, and player season averages. Player legs don't account for injuries.</p>
 <a class="past" href="history.html">Past bets<span>Wins and losses ›</span></a>
-<script src="chance.js"></script>
+<!-- Raise the number when chance.js changes, so open pages pick it up. -->
+<script src="chance.js?v=2"></script>
 <script>
 const ICON = {
   hit: '<svg class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#34C759"/><path d="M6 10.5l2.6 2.6L14 7.7" stroke="#0E1116" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -190,9 +191,19 @@ async function refresh() {
     document.getElementById("upd").textContent = "Updated " + time(Date.now());
   } catch (e) { err.textContent = "Couldn't refresh: " + e.message; }
 }
+// Saved to a Home Screen, the page can stay open for days. When a new design is published, load it, once per design.
+const mine = [">" + document.querySelector("style").textContent + "</", ">" + document.currentScript.textContent + "</"];
+async function update() {
+  try {
+    const r = await fetch("index.html?t=" + Date.now(), { cache: "no-store" }), html = r.ok ? await r.text() : "";
+    if (!html.includes("</html>") || mine.every(part => html.includes(part)) || sessionStorage.getItem("design") === html) return;
+    sessionStorage.setItem("design", html);
+    location.replace("?v=" + Date.now()); // a new address skips the phone's saved copy
+  } catch { /* offline: the next minute tries again */ }
+}
 refresh();
-setInterval(refresh, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+setInterval(() => { refresh(); update(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); update(); } });
 </script>
 </body>
 </html>
