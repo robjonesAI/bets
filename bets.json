@@ -1,138 +1,54 @@
 {
   "bets": [
     {
-      "id": "2026-12-21-ne-kc-sgp",
-      "title": "TD SGP",
-      "stake": 10,
-      "odds": "+1722",
-      "toWin": 172.23,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873139",
-          "away": "NE",
-          "home": "KC",
-          "name": "Patriots @ Chiefs",
-          "start": "2026-12-22T01:15:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Walker TD",
-          "kind": "td",
-          "team": "KC",
-          "player": "Walker",
-          "game": 0
-        },
-        {
-          "name": "Stevenson TD",
-          "kind": "td",
-          "team": "NE",
-          "player": "Stevenson",
-          "game": 0
-        },
-        {
-          "name": "Kelce TD",
-          "kind": "td",
-          "team": "KC",
-          "player": "Kelce",
-          "game": 0
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-ne-kc-sgp2",
-      "title": "Chiefs SGP",
-      "stake": 10,
-      "odds": "+2151",
-      "toWin": 215.14,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873139",
-          "away": "NE",
-          "home": "KC",
-          "name": "Patriots @ Chiefs",
-          "start": "2026-12-22T01:15:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Chiefs -6.5",
-          "kind": "spread",
-          "team": "KC",
-          "line": -6.5,
-          "game": 0
-        },
-        {
-          "name": "Henry TD",
-          "kind": "td",
-          "team": "NE",
-          "player": "Henry",
-          "game": 0
-        },
-        {
-          "name": "Mahomes 2+ TD",
-          "kind": "stat",
-          "team": "KC",
-          "player": "Mahomes",
-          "group": "passing",
-          "label": "TD",
-          "need": 2,
-          "show": "1.5",
-          "game": 0
-        }
-      ]
-    },
-    {
-      "id": "2026-12-22-cfb-3team",
+      "id": "2026-12-23-cfb-3team",
       "title": "3-team parlay",
       "stake": 10,
-      "odds": "+319",
-      "toWin": 31.87,
+      "odds": "+198",
+      "toWin": 19.78,
       "games": [
         {
           "league": "college-football",
-          "event": "401874409",
-          "away": "DEL",
-          "home": "M-OH",
-          "name": "Delaware @ Miami (OH)",
-          "start": "2026-12-22T18:30:00Z"
+          "event": "401874412",
+          "away": "UL",
+          "home": "JXST",
+          "name": "UL Lafayette @ Jacksonville State",
+          "start": "2026-12-23T19:00:00Z"
         },
         {
           "league": "college-football",
-          "event": "401874410",
-          "away": "TOL",
-          "home": "GASO",
-          "name": "Toledo @ Georgia Southern",
-          "start": "2026-12-22T22:00:00Z"
+          "event": "401874413",
+          "away": "UTSA",
+          "home": "AFA",
+          "name": "UTSA @ Air Force",
+          "start": "2026-12-23T22:30:00Z"
         },
         {
           "league": "college-football",
-          "event": "401874411",
-          "away": "ASU",
-          "home": "WASH",
-          "name": "Arizona State @ Washington",
-          "start": "2026-12-23T01:30:00Z"
+          "event": "401874414",
+          "away": "LIB",
+          "home": "UNM",
+          "name": "Liberty @ New Mexico",
+          "start": "2026-12-24T02:00:00Z"
         }
       ],
       "legs": [
         {
-          "name": "Miami (OH) ML",
+          "name": "UL Lafayette ML",
           "kind": "ml",
-          "team": "M-OH",
+          "team": "UL",
           "game": 0
         },
         {
-          "name": "Georgia Southern ML",
+          "name": "Air Force ML",
           "kind": "ml",
-          "team": "GASO",
+          "team": "AFA",
           "game": 1
         },
         {
-          "name": "Washington ML",
+          "name": "Liberty ML",
           "kind": "ml",
-          "team": "WASH",
+          "team": "LIB",
           "game": 2
         }
       ]
