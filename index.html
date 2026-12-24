@@ -153,11 +153,11 @@ const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >>
 function card(bet, games, stats) {
   const res = bet.legs.map(l => { const g = games[l.game ?? 0]; return { ...grade(l, g, g?.box), team: l.team ?? (l.kind === "total" ? "TOT" : ""), color: l.team ? g?.colors?.[l.team] : null }; });
   const hits = res.filter(r => r.s === "hit").length, dead = res.some(r => r.s === "dead"), all = hits === res.length;
-  // A lost bet leaves the open bets at once: one small line, until the day after the game that lost it.
+  // A lost bet leaves the open bets at once: one small line, until it is logged in Past bets.
   if (dead) {
     const lostAt = bet.legs.flatMap((l, i) => res[i].s === "dead" ? [games[l.game ?? 0]?.at || Date.parse(bet.games[l.game ?? 0]?.start) || 0] : []);
     const why = bet.legs.filter((l, i) => res[i].s === "dead").map(l => l.name).join(", ");
-    return { lost: true, done: true, last: Math.min(...lostAt),
+    return { id: bet.id, lost: true, done: true, last: Math.min(...lostAt),
       html: `<div class="lost"><span class="tag">LOST</span><div class="mid"><div class="name">${esc(bet.title)}</div><div class="why">Missed: ${esc(why)}</div></div><span class="amt">-${money(bet.stake)}</span></div>` };
   }
   const open = bet.legs.flatMap((l, i) => {
@@ -185,16 +185,25 @@ function card(bet, games, stats) {
       <div class="lights">${lights}</div>${win}${score ? `<div class="score">${esc(score)}</div>` : ""}${legs}</section>` };
 }
 
+// Ids of the lost bets that Past bets already shows. If it can't be read, the LOST lines just stay a little longer.
+async function loggedLosses() {
+  try {
+    // The same address that Past bets reads: the site's own copy can be behind.
+    const r = await fetch("https://raw.githubusercontent.com/robjonesAI/bets/main/history.json", { cache: "no-store" });
+    return new Set(((await r.json()).bets ?? []).filter(b => b.result === "lost").map(b => b.id));
+  } catch { return new Set(); }
+}
+
 async function refresh() {
   const err = document.getElementById("err"); err.textContent = "";
   try {
     const data = await (await fetch("bets.json?t=" + Date.now(), { cache: "no-store" })).json();
     const bets = data.bets ?? [];
-    const cards = await Promise.all(bets.map(load));
+    const [logged, cards] = await Promise.all([loggedLosses(), Promise.all(bets.map(load))]);
     const today = dayKey(Date.now());
     // Settled bets drop off at midnight Eastern after their last game ends (about 3 hours after kickoff).
     const open = cards.filter(c => !c.done), recent = cards.filter(c => c.done && dayKey(c.last + 3 * 3600000) >= today);
-    const settled = recent.filter(c => !c.lost), lost = recent.filter(c => c.lost);
+    const settled = recent.filter(c => !c.lost), lost = recent.filter(c => c.lost && !logged.has(c.id));
     const list = document.getElementById("list");
     list.innerHTML = (!open.length && !settled.length ? '<div class="empty">No open bets.<br>Send a slip to Claude.</div>' : "")
       + open.map(c => c.html).join("") + (settled.length ? `<div class="settled"><h2>Settled</h2>${settled.map(c => c.html).join("")}</div>` : "")
