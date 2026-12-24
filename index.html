@@ -34,6 +34,7 @@
   .chip { min-width:46px; text-align:center; font-size:13px; font-weight:700; border-radius:7px; padding:3px 6px; background:#2A3038; color:#fff; }
   .mid { flex:1; min-width:0; }
   .name { font-size: 16px; font-weight: 600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .clock { color: var(--live); font-size: 13px; line-height: 1.3; margin-top: 1px; font-variant-numeric: tabular-nums; }
   .dead .name { color: var(--gray); }
   .bar { height:4px; border-radius:2px; background:var(--track); margin-top:6px; overflow:hidden; }
   .bar i { display:block; height:100%; border-radius:2px; background:var(--live); }
@@ -112,13 +113,23 @@ function grade(leg, g, box) {
   return { s: have >= need ? "hit" : fin ? "dead" : "live", v: td ? have + " TD" : have + " of " + leg.show, p: !td && need > 1 ? Math.min(1, have / need) : null };
 }
 
+// Quarter and time left in a live game, such as "Q3 8:42". Empty before and after the game.
+function clockOf(st) {
+  const type = st?.type ?? {}, q = st?.period ?? 0, left = st?.displayClock ?? "";
+  if (type.state !== "in") return "";
+  if (type.name === "STATUS_HALFTIME") return "Halftime";
+  if (!["STATUS_IN_PROGRESS", "STATUS_END_PERIOD"].includes(type.name)) return type.description ?? "";
+  const part = q <= 4 ? "Q" + q : q === 5 ? "OT" : (q - 4) + "OT", over = !left || /^0?0:00$/.test(left);
+  if (type.name === "STATUS_END_PERIOD") return "End of " + part;
+  return over && q > 4 ? part : part + " " + left; // college overtime has no clock
+}
 const cache = {};
 async function game(gm) {
   const r = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/" + (gm.league ?? "nfl") + "/summary?event=" + gm.event);
   if (!r.ok) throw new Error("ESPN " + r.status);
   const d = await r.json(), c = d.header?.competitions?.[0], st = c?.status?.type ?? {}, side = h => c?.competitors?.find(x => x.homeAway === h);
   return { away: side("away")?.team?.abbreviation ?? gm.away, home: side("home")?.team?.abbreviation ?? gm.home,
-    as: +(side("away")?.score ?? 0), hs: +(side("home")?.score ?? 0), state: st.state ?? "pre", detail: st.shortDetail ?? "",
+    as: +(side("away")?.score ?? 0), hs: +(side("home")?.score ?? 0), state: st.state ?? "pre", detail: st.shortDetail ?? "", clock: clockOf(c?.status),
     at: Date.parse(c?.date ?? gm.start) || Date.parse(gm.start),
     colors: Object.fromEntries((c?.competitors ?? []).map(x => [x.team?.abbreviation, /^[0-9a-f]{6}$/i.test(x.team?.color ?? "") ? "#" + x.team.color : null])),
     box: d.boxscore, league: gm.league ?? "nfl", ids: Object.fromEntries((c?.competitors ?? []).map(x => [x.team?.abbreviation, x.team?.id])),
@@ -165,7 +176,8 @@ function card(bet, games, stats) {
   const legs = res.map((r, i) => {
     const chip = r.team ? `<span class="chip" style="background:${r.color ?? "#2A3038"};color:${r.color && lum(r.color) > 0.6 ? "#16202C" : "#fff"}">${esc(r.team)}</span>` : "";
     const bar = r.p != null ? `<div class="bar"><i style="width:${Math.max(3, Math.round(r.p * 100))}%;background:${r.s === "hit" ? "var(--hit)" : r.s === "dead" ? "var(--dead)" : "var(--live)"}"></i></div>` : "";
-    return `<div class="leg ${r.s}">${chip}<div class="mid"><div class="name">${esc(bet.legs[i].name)}</div>${bar}</div><div class="end">${r.chance != null ? `<div class="pct">${esc(Chance.show(r.chance))}</div>` : ""}<div class="val">${esc(r.v || (r.s === "pre" ? "Not started" : ""))}</div></div>${ICON[r.s]}</div>`;
+    const clock = r.s === "live" ? games[bet.legs[i].game ?? 0]?.clock : "";
+    return `<div class="leg ${r.s}">${chip}<div class="mid"><div class="name">${esc(bet.legs[i].name)}</div>${clock ? `<div class="clock">${esc(clock)}</div>` : ""}${bar}</div><div class="end">${r.chance != null ? `<div class="pct">${esc(Chance.show(r.chance))}</div>` : ""}<div class="val">${esc(r.v || (r.s === "pre" ? "Not started" : ""))}</div></div>${ICON[r.s]}</div>`;
   }).join("");
   return { done: games.every(g => g?.state === "post"), last: Math.max(...games.map(g => g?.at ?? 0)),
     html: `<section class="card"><div class="top"><div><div class="lbl">${esc(bet.title)}</div><div class="hero" style="color:${heroColor}">${hero}</div></div>
