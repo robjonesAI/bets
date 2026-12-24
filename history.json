@@ -1,6 +1,50 @@
 {
   "bets": [
     {
+      "id": "2026-12-24-unlv-hou-2team",
+      "title": "2-team parlay",
+      "stake": 19.79,
+      "odds": "+104",
+      "toWin": 20.48,
+      "games": [
+        {
+          "league": "college-football",
+          "event": "401874416",
+          "away": "SDSU",
+          "home": "UNLV",
+          "name": "San Diego State @ UNLV",
+          "start": "2026-12-25T00:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873140",
+          "away": "HOU",
+          "home": "PHI",
+          "name": "Texans @ Eagles",
+          "start": "2026-12-25T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "UNLV ML",
+          "kind": "ml",
+          "team": "UNLV",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Texans ML",
+          "kind": "ml",
+          "team": "HOU",
+          "game": 1,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-23-cfb-3team",
       "title": "3-team parlay",
       "stake": 10,
