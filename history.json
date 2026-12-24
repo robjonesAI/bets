@@ -54,13 +54,13 @@
           "kind": "ml",
           "team": "LIB",
           "game": 2,
-          "result": "pending",
-          "value": "10-24"
+          "result": "miss",
+          "value": "20-34"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -10,
+      "final": true
     },
     {
       "id": "2026-12-22-cfb-3team",
