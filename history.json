@@ -54,7 +54,8 @@
           "kind": "ml",
           "team": "LIB",
           "game": 2,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-6"
         }
       ],
       "result": "open",
