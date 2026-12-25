@@ -40,7 +40,7 @@
           "team": "CHI",
           "line": -3.5,
           "game": 0,
-          "result": "pending",
+          "result": "miss",
           "value": "21-19"
         },
         {
@@ -49,7 +49,8 @@
           "team": "BUF",
           "line": -3.5,
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-3"
         },
         {
           "name": "Seahawks -3.5",
@@ -60,7 +61,7 @@
           "result": "pending"
         }
       ],
-      "result": "open",
+      "result": "lost",
       "profit": 0,
       "final": false
     },
@@ -102,7 +103,7 @@
           "kind": "ml",
           "team": "CHI",
           "game": 0,
-          "result": "pending",
+          "result": "hit",
           "value": "21-19"
         },
         {
@@ -110,7 +111,8 @@
           "kind": "ml",
           "team": "BUF",
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-3"
         },
         {
           "name": "Seahawks ML",
@@ -178,7 +180,7 @@
           "kind": "ml",
           "team": "CHI",
           "game": 0,
-          "result": "pending",
+          "result": "hit",
           "value": "21-19"
         },
         {
@@ -186,7 +188,8 @@
           "kind": "ml",
           "team": "BUF",
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-3"
         },
         {
           "name": "Seahawks ML",
