@@ -1,6 +1,154 @@
 {
   "bets": [
     {
+      "id": "2026-12-25-nfl-3team",
+      "title": "3-team parlay",
+      "stake": 4.1,
+      "odds": "+267",
+      "toWin": 10.96,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873141",
+          "away": "GB",
+          "home": "CHI",
+          "name": "Packers @ Bears",
+          "start": "2026-12-25T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873142",
+          "away": "BUF",
+          "home": "DEN",
+          "name": "Bills @ Broncos",
+          "start": "2026-12-25T21:30:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873143",
+          "away": "LAR",
+          "home": "SEA",
+          "name": "Rams @ Seahawks",
+          "start": "2026-12-26T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Bears ML",
+          "kind": "ml",
+          "team": "CHI",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Bills ML",
+          "kind": "ml",
+          "team": "BUF",
+          "game": 1,
+          "result": "pending"
+        },
+        {
+          "name": "Seahawks ML",
+          "kind": "ml",
+          "team": "SEA",
+          "game": 2,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
+      "id": "2026-12-25-nfl-5team",
+      "title": "5-team parlay",
+      "stake": 15,
+      "odds": "+668",
+      "toWin": 100.15,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873141",
+          "away": "GB",
+          "home": "CHI",
+          "name": "Packers @ Bears",
+          "start": "2026-12-25T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873142",
+          "away": "BUF",
+          "home": "DEN",
+          "name": "Bills @ Broncos",
+          "start": "2026-12-25T21:30:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873143",
+          "away": "LAR",
+          "home": "SEA",
+          "name": "Rams @ Seahawks",
+          "start": "2026-12-26T01:15:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873147",
+          "away": "WSH",
+          "home": "MIN",
+          "name": "Commanders @ Vikings",
+          "start": "2026-12-27T01:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873144",
+          "away": "CAR",
+          "home": "PIT",
+          "name": "Panthers @ Steelers",
+          "start": "2026-12-27T18:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Bears ML",
+          "kind": "ml",
+          "team": "CHI",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Bills ML",
+          "kind": "ml",
+          "team": "BUF",
+          "game": 1,
+          "result": "pending"
+        },
+        {
+          "name": "Seahawks ML",
+          "kind": "ml",
+          "team": "SEA",
+          "game": 2,
+          "result": "pending"
+        },
+        {
+          "name": "Vikings ML",
+          "kind": "ml",
+          "team": "MIN",
+          "game": 3,
+          "result": "pending"
+        },
+        {
+          "name": "Panthers ML",
+          "kind": "ml",
+          "team": "CAR",
+          "game": 4,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-24-hou-phi-sgp",
       "title": "4-pick SGP",
       "stake": 20,
