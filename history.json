@@ -23,7 +23,7 @@
           "team": "HOU",
           "game": 0,
           "result": "pending",
-          "value": "7-0"
+          "value": "10-7"
         },
         {
           "name": "Over 35.5 total",
@@ -33,7 +33,7 @@
           "show": "35.5",
           "game": 0,
           "result": "pending",
-          "value": "7"
+          "value": "17"
         },
         {
           "name": "Collins TD",
@@ -55,7 +55,7 @@
           "show": "55.5",
           "game": 0,
           "result": "pending",
-          "value": "3 YDS"
+          "value": "8 YDS"
         }
       ],
       "result": "open",
@@ -93,7 +93,7 @@
           "team": "UNLV",
           "game": 0,
           "result": "pending",
-          "value": "26-25"
+          "value": "40-25"
         },
         {
           "name": "Texans ML",
@@ -101,7 +101,7 @@
           "team": "HOU",
           "game": 1,
           "result": "pending",
-          "value": "7-0"
+          "value": "10-7"
         }
       ],
       "result": "open",
