@@ -1,6 +1,64 @@
 {
   "bets": [
     {
+      "id": "2026-12-24-hou-phi-sgp",
+      "title": "4-pick SGP",
+      "stake": 20,
+      "odds": "+980",
+      "toWin": 196.05,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873140",
+          "away": "HOU",
+          "home": "PHI",
+          "name": "Texans @ Eagles",
+          "start": "2026-12-25T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Texans ML",
+          "kind": "ml",
+          "team": "HOU",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Over 35.5 total",
+          "kind": "total",
+          "side": "over",
+          "line": 35.5,
+          "show": "35.5",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Collins TD",
+          "kind": "td",
+          "team": "HOU",
+          "player": "Collins",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Collins 55.5+ yds",
+          "kind": "stat",
+          "team": "HOU",
+          "player": "Collins",
+          "group": "receiving",
+          "label": "YDS",
+          "need": 56,
+          "show": "55.5",
+          "game": 0,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-24-unlv-hou-2team",
       "title": "2-team parlay",
       "stake": 19.79,
@@ -31,7 +89,7 @@
           "team": "UNLV",
           "game": 0,
           "result": "pending",
-          "value": "14-14"
+          "value": "14-22"
         },
         {
           "name": "Texans ML",
