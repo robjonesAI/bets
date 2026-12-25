@@ -22,8 +22,8 @@
           "kind": "ml",
           "team": "HOU",
           "game": 0,
-          "result": "pending",
-          "value": "10-10"
+          "result": "hit",
+          "value": "17-13"
         },
         {
           "name": "Over 35.5 total",
@@ -32,8 +32,8 @@
           "line": 35.5,
           "show": "35.5",
           "game": 0,
-          "result": "pending",
-          "value": "20"
+          "result": "miss",
+          "value": "30"
         },
         {
           "name": "Collins TD",
@@ -41,7 +41,7 @@
           "team": "HOU",
           "player": "Collins",
           "game": 0,
-          "result": "pending",
+          "result": "miss",
           "value": "0 TD"
         },
         {
@@ -54,13 +54,13 @@
           "need": 56,
           "show": "55.5",
           "game": 0,
-          "result": "pending",
+          "result": "miss",
           "value": "8 YDS"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -20,
+      "final": true
     },
     {
       "id": "2026-12-24-unlv-hou-2team",
@@ -100,13 +100,13 @@
           "kind": "ml",
           "team": "HOU",
           "game": 1,
-          "result": "pending",
-          "value": "10-10"
+          "result": "hit",
+          "value": "17-13"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 20.48,
+      "final": true
     },
     {
       "id": "2026-12-23-cfb-3team",
