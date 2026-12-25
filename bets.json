@@ -138,6 +138,7 @@
       "id": "2026-12-25-nfl-3leg-spread",
       "title": "3-leg spread combo",
       "stake": 19.82,
+      "free": true,
       "odds": "+742",
       "toWin": 147.01,
       "games": [

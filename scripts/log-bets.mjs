@@ -53,7 +53,7 @@ export function gradeBet(bet, games) {
   const legs = bet.legs.map(l => ({ ...l, ...gradeLeg(l, games[l.game ?? 0]) }));
   const is = r => legs.filter(l => l.result === r).length;
   let result = "open", profit = 0;
-  if (is("miss")) { result = "lost"; profit = -bet.stake; }
+  if (is("miss")) { result = "lost"; profit = bet.free ? 0 : -bet.stake; } // free: a gift or free roll, so a loss costs nothing
   else if (is("pending")) result = "open";
   else if (is("hit") === legs.length) { result = "won"; profit = bet.toWin; }
   else if (is("push") === legs.length) result = "push";

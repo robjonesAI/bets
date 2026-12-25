@@ -29,6 +29,8 @@ test("bets", () => {
   assert.deepEqual([gradeBet(bet, [g]).result, gradeBet(bet, [g]).profit], ["won", 50]);
   const lost = gradeBet({ ...bet, legs: [{ kind: "ml", team: "KC" }, { kind: "ml", team: "NE", status: "dead" }] }, [live]);
   assert.deepEqual([lost.result, lost.profit, lost.final], ["lost", -10, false]);
+  const gift = { ...bet, free: true }, giftLost = gradeBet({ ...gift, legs: [{ kind: "ml", team: "NE" }] }, [g]);
+  assert.deepEqual([giftLost.result, giftLost.profit, gradeBet(gift, [g]).profit], ["lost", 0, 50]);
   assert.equal(gradeBet({ ...bet, legs: [bet.legs[0], { kind: "spread", team: "KC", line: -7 }] }, [g]).result, "check");
 });
 test("merge", () => {
