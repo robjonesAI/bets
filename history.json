@@ -30,7 +30,8 @@
           "kind": "ml",
           "team": "IND",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         },
         {
           "name": "Vikings ML",
