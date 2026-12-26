@@ -1,36 +1,6 @@
 {
   "bets": [
     {
-      "id": "2026-12-25-den-gs-ml",
-      "title": "Single (live)",
-      "stake": 20,
-      "odds": "+100",
-      "toWin": 20,
-      "games": [
-        {
-          "league": "nba",
-          "event": "401909101",
-          "away": "DEN",
-          "home": "GS",
-          "name": "Nuggets @ Warriors",
-          "start": "2026-12-26T03:30:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Nuggets ML",
-          "kind": "ml",
-          "team": "DEN",
-          "game": 0,
-          "result": "pending",
-          "value": "55-59"
-        }
-      ],
-      "result": "open",
-      "profit": 0,
-      "final": false
-    },
-    {
       "id": "2026-12-25-lar-sea-sgp",
       "title": "2-leg SGP",
       "stake": 30,
