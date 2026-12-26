@@ -65,7 +65,7 @@
 <p class="note" id="note" hidden>Win chances are estimates from ESPN's live odds, the betting line, the score and clock, and player season averages. Player legs don't account for injuries.</p>
 <a class="past" href="history.html">Past bets<span>Wins and losses ›</span></a>
 <!-- Raise the number when chance.js changes, so open pages pick it up. -->
-<script src="chance.js?v=2"></script>
+<script src="chance.js?v=3"></script>
 <script>
 const ICON = {
   hit: '<svg class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#34C759"/><path d="M6 10.5l2.6 2.6L14 7.7" stroke="#0E1116" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -124,8 +124,9 @@ function clockOf(st) {
   return over && q > 4 ? part : part + " " + left; // college overtime has no clock
 }
 const cache = {};
+const espn = league => "https://site.api.espn.com/apis/site/v2/sports/" + (league === "nba" ? "basketball/" : "football/") + league;
 async function game(gm) {
-  const r = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/" + (gm.league ?? "nfl") + "/summary?event=" + gm.event);
+  const r = await fetch(espn(gm.league ?? "nfl") + "/summary?event=" + gm.event);
   if (!r.ok) throw new Error("ESPN " + r.status);
   const d = await r.json(), c = d.header?.competitions?.[0], st = c?.status?.type ?? {}, side = h => c?.competitors?.find(x => x.homeAway === h);
   return { away: side("away")?.team?.abbreviation ?? gm.away, home: side("home")?.team?.abbreviation ?? gm.home,
@@ -140,7 +141,7 @@ const est = f => { try { return f() ?? null; } catch { return null; } };
 // Season stats for a team, fetched once per visit and only for player legs that are still open.
 function season(g, team) {
   const id = g?.ids?.[team]; if (!id || g.state === "post") return null;
-  return cache[g.league + id] ??= fetch("https://site.api.espn.com/apis/site/v2/sports/football/" + g.league + "/teams/" + id + "/athletes/statistics?seasontype=2")
+  return cache[g.league + id] ??= fetch(espn(g.league) + "/teams/" + id + "/athletes/statistics?seasontype=2")
     .then(r => { if (!r.ok) throw new Error("ESPN " + r.status); return r.json(); }).catch(() => { delete cache[g.league + id]; return null; });
 }
 async function load(bet) {
@@ -198,7 +199,7 @@ async function refresh() {
   const err = document.getElementById("err"); err.textContent = "";
   try {
     const data = await (await fetch("bets.json?t=" + Date.now(), { cache: "no-store" })).json();
-    const bets = data.bets ?? [];
+    const bets = [...(data.bets ?? []), ...(data.boardOnly ?? [])]; // boardOnly: sports the iPhone widget can't read yet
     const [logged, cards] = await Promise.all([loggedLosses(), Promise.all(bets.map(load))]);
     const today = dayKey(Date.now());
     // Settled bets drop off at midnight Eastern after their last game ends (about 3 hours after kickoff).

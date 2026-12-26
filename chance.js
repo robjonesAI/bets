@@ -4,7 +4,7 @@
 // Player legs: stats so far, plus the player's season average for the time left.
 const Chance = (() => {
   // How far games land from the closing line, in points, over a full game.
-  const SD = { nfl: { margin: 13, total: 13.5 }, "college-football": { margin: 16, total: 16.5 } };
+  const SD = { nfl: { margin: 13, total: 13.5 }, "college-football": { margin: 16, total: 16.5 }, nba: { margin: 12.5, total: 18 } };
   // How much a player's yards swing from game to game, as a share of the average.
   const SWING = { passing: 0.33, rushing: 0.6, receiving: 0.7 };
 
@@ -24,8 +24,9 @@ const Chance = (() => {
     const odds = (d.pickcenter ?? []).find(o => o?.spread != null) ?? d.pickcenter?.[0] ?? {};
     const h = num(odds.homeTeamOdds?.moneyLine), a = num(odds.awayTeamOdds?.moneyLine);
     const wp = d.winprobability ?? [], pred = num(d.predictor?.homeTeam?.gameProjection);
-    const [m, s] = String(st.displayClock ?? "0:00").split(":").map(Number), q = st.period ?? 1;
-    const secs = state === "pre" ? 3600 : state === "post" ? 0 : q > 4 ? 300 : (4 - q) * 900 + (m * 60 + (s || 0) || 0);
+    const [s, m = 0] = String(st.displayClock ?? "0:00").split(":").map(Number).reverse(), q = st.period ?? 1; // NBA's last minute reads "34.2"
+    const quarter = league === "nba" ? 720 : 900, full = 4 * quarter;
+    const secs = state === "pre" ? full : state === "post" ? 0 : q > 4 ? 300 : (4 - q) * quarter + (m * 60 + (s || 0) || 0);
     // Points the team with the ball can expect from this drive.
     let ball = 0, drive = 0;
     const end = d.drives?.current?.plays?.at(-1);
@@ -33,7 +34,7 @@ const Chance = (() => {
       drive = Math.max(0, 6 - 0.065 * end.end.yardsToEndzone) * Math.min(1, secs / 60);
       ball = String(end.end.team?.id) === String(side("home").team?.id) ? drive : -drive;
     }
-    return { state, league: SD[league] ? league : "nfl", left: secs / 3600, hs: num(side("home").score) ?? 0, as: num(side("away").score) ?? 0,
+    return { state, league: SD[league] ? league : "nfl", left: secs / full, hs: num(side("home").score) ?? 0, as: num(side("away").score) ?? 0,
       home: side("home").team?.abbreviation, spread: num(odds.spread), ou: num(odds.overUnder), ball, drive,
       ml: h && a ? implied(h) / (implied(h) + implied(a)) : pred != null ? pred / 100 : null,
       wp: state === "in" && wp.length ? num(wp.at(-1).homeWinPercentage) : null };

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/";
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/";
 
 function statOf(box, team, player, group, label) {
   let sum = null; const names = new Set(), who = String(player).toLowerCase();
@@ -80,7 +80,7 @@ export function merge(history, board, now) {
 }
 
 async function fetchGame(gm) {
-  const r = await fetch(`${ESPN}${gm.league ?? "nfl"}/summary?event=${gm.event}`, { signal: AbortSignal.timeout(20000) });
+  const r = await fetch(`${ESPN}${gm.league === "nba" ? "basketball" : "football"}/${gm.league ?? "nfl"}/summary?event=${gm.event}`, { signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`ESPN ${r.status} for ${gm.name}`);
   const d = await r.json(), c = d.header?.competitions?.[0], st = c?.status?.type;
   if (!st) throw new Error("No game status for " + gm.name);
@@ -90,7 +90,7 @@ async function fetchGame(gm) {
 }
 
 async function main() {
-  const read = f => JSON.parse(readFileSync(f, "utf8")).bets ?? [];
+  const read = f => { const d = JSON.parse(readFileSync(f, "utf8")); return [...(d.bets ?? []), ...(d.boardOnly ?? [])]; };
   const now = Date.now(), cache = new Map(); let failed = false;
   const bets = merge(existsSync("history.json") ? read("history.json") : [], read("bets.json"), now);
   for (const [i, bet] of bets.entries()) {
