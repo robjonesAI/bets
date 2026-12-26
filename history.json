@@ -49,8 +49,8 @@
           "team": "BUF",
           "line": -3.5,
           "game": 1,
-          "result": "pending",
-          "value": "10-6"
+          "result": "hit",
+          "value": "24-20"
         },
         {
           "name": "Seahawks -3.5",
@@ -111,8 +111,8 @@
           "kind": "ml",
           "team": "BUF",
           "game": 1,
-          "result": "pending",
-          "value": "10-6"
+          "result": "hit",
+          "value": "24-20"
         },
         {
           "name": "Seahawks ML",
@@ -188,8 +188,8 @@
           "kind": "ml",
           "team": "BUF",
           "game": 1,
-          "result": "pending",
-          "value": "10-6"
+          "result": "hit",
+          "value": "24-20"
         },
         {
           "name": "Seahawks ML",
