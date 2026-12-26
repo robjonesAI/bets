@@ -1,6 +1,45 @@
 {
   "bets": [
     {
+      "id": "2026-12-25-lar-sea-sgp",
+      "title": "2-leg SGP",
+      "stake": 30,
+      "odds": "+294",
+      "toWin": 88.16,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873143",
+          "away": "LAR",
+          "home": "SEA",
+          "name": "Rams @ Seahawks",
+          "start": "2026-12-26T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Seahawks ML",
+          "kind": "ml",
+          "team": "SEA",
+          "game": 0,
+          "result": "pending",
+          "value": "10-7"
+        },
+        {
+          "name": "Barner TD",
+          "kind": "td",
+          "team": "SEA",
+          "player": "Barner",
+          "game": 0,
+          "result": "hit",
+          "value": "1 TD"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-25-nfl-3leg-spread",
       "title": "3-leg spread combo",
       "stake": 19.82,
@@ -59,7 +98,7 @@
           "line": -3.5,
           "game": 2,
           "result": "pending",
-          "value": "3-7"
+          "value": "10-7"
         }
       ],
       "result": "lost",
@@ -121,7 +160,7 @@
           "team": "SEA",
           "game": 2,
           "result": "pending",
-          "value": "3-7"
+          "value": "10-7"
         }
       ],
       "result": "open",
@@ -199,7 +238,7 @@
           "team": "SEA",
           "game": 2,
           "result": "pending",
-          "value": "3-7"
+          "value": "10-7"
         },
         {
           "name": "Vikings ML",
