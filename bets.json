@@ -1,59 +1,6 @@
 {
   "bets": [
     {
-      "id": "2026-12-25-nfl-3team",
-      "title": "3-team parlay",
-      "stake": 4.1,
-      "odds": "+267",
-      "toWin": 10.96,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873141",
-          "away": "GB",
-          "home": "CHI",
-          "name": "Packers @ Bears",
-          "start": "2026-12-25T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873142",
-          "away": "BUF",
-          "home": "DEN",
-          "name": "Bills @ Broncos",
-          "start": "2026-12-25T21:30:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873143",
-          "away": "LAR",
-          "home": "SEA",
-          "name": "Rams @ Seahawks",
-          "start": "2026-12-26T01:15:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Bears ML",
-          "kind": "ml",
-          "team": "CHI",
-          "game": 0
-        },
-        {
-          "name": "Bills ML",
-          "kind": "ml",
-          "team": "BUF",
-          "game": 1
-        },
-        {
-          "name": "Seahawks ML",
-          "kind": "ml",
-          "team": "SEA",
-          "game": 2
-        }
-      ]
-    },
-    {
       "id": "2026-12-25-nfl-5team",
       "title": "5-team parlay",
       "stake": 15,
@@ -133,92 +80,30 @@
           "game": 4
         }
       ]
-    },
+    }
+  ],
+  "boardOnly": [
     {
-      "id": "2026-12-25-nfl-3leg-spread",
-      "title": "3-leg spread combo",
-      "stake": 19.82,
-      "free": true,
-      "odds": "+742",
-      "toWin": 147.01,
+      "id": "2026-12-25-den-gs-ml",
+      "title": "Single (live)",
+      "stake": 20,
+      "odds": "+100",
+      "toWin": 20,
       "games": [
         {
-          "league": "nfl",
-          "event": "401873141",
-          "away": "GB",
-          "home": "CHI",
-          "name": "Packers @ Bears",
-          "start": "2026-12-25T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873142",
-          "away": "BUF",
-          "home": "DEN",
-          "name": "Bills @ Broncos",
-          "start": "2026-12-25T21:30:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873143",
-          "away": "LAR",
-          "home": "SEA",
-          "name": "Rams @ Seahawks",
-          "start": "2026-12-26T01:15:00Z"
+          "league": "nba",
+          "event": "401909101",
+          "away": "DEN",
+          "home": "GS",
+          "name": "Nuggets @ Warriors",
+          "start": "2026-12-26T03:30:00Z"
         }
       ],
       "legs": [
         {
-          "name": "Bears -3.5",
-          "kind": "spread",
-          "team": "CHI",
-          "line": -3.5,
-          "game": 0
-        },
-        {
-          "name": "Bills -3.5",
-          "kind": "spread",
-          "team": "BUF",
-          "line": -3.5,
-          "game": 1
-        },
-        {
-          "name": "Seahawks -3.5",
-          "kind": "spread",
-          "team": "SEA",
-          "line": -3.5,
-          "game": 2
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-lar-sea-sgp",
-      "title": "2-leg SGP",
-      "stake": 30,
-      "odds": "+294",
-      "toWin": 88.16,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873143",
-          "away": "LAR",
-          "home": "SEA",
-          "name": "Rams @ Seahawks",
-          "start": "2026-12-26T01:15:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Seahawks ML",
+          "name": "Nuggets ML",
           "kind": "ml",
-          "team": "SEA",
-          "game": 0
-        },
-        {
-          "name": "Barner TD",
-          "kind": "td",
-          "team": "SEA",
-          "player": "Barner",
+          "team": "DEN",
           "game": 0
         }
       ]
