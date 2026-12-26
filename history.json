@@ -23,7 +23,7 @@
           "team": "SEA",
           "game": 0,
           "result": "pending",
-          "value": "10-10"
+          "value": "17-10"
         },
         {
           "name": "Barner TD",
@@ -98,7 +98,7 @@
           "line": -3.5,
           "game": 2,
           "result": "pending",
-          "value": "10-10"
+          "value": "17-10"
         }
       ],
       "result": "lost",
@@ -160,7 +160,7 @@
           "team": "SEA",
           "game": 2,
           "result": "pending",
-          "value": "10-10"
+          "value": "17-10"
         }
       ],
       "result": "open",
@@ -238,7 +238,7 @@
           "team": "SEA",
           "game": 2,
           "result": "pending",
-          "value": "10-10"
+          "value": "17-10"
         },
         {
           "name": "Vikings ML",
