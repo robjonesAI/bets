@@ -22,8 +22,8 @@
           "kind": "ml",
           "team": "SEA",
           "game": 0,
-          "result": "pending",
-          "value": "17-10"
+          "result": "hit",
+          "value": "20-13"
         },
         {
           "name": "Barner TD",
@@ -35,9 +35,9 @@
           "value": "1 TD"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 88.16,
+      "final": true
     },
     {
       "id": "2026-12-25-nfl-3leg-spread",
@@ -97,13 +97,13 @@
           "team": "SEA",
           "line": -3.5,
           "game": 2,
-          "result": "pending",
-          "value": "17-10"
+          "result": "hit",
+          "value": "20-13"
         }
       ],
       "result": "lost",
       "profit": 0,
-      "final": false
+      "final": true
     },
     {
       "id": "2026-12-25-nfl-3team",
@@ -159,13 +159,13 @@
           "kind": "ml",
           "team": "SEA",
           "game": 2,
-          "result": "pending",
-          "value": "17-10"
+          "result": "hit",
+          "value": "20-13"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 10.96,
+      "final": true
     },
     {
       "id": "2026-12-25-nfl-5team",
@@ -237,8 +237,8 @@
           "kind": "ml",
           "team": "SEA",
           "game": 2,
-          "result": "pending",
-          "value": "17-10"
+          "result": "hit",
+          "value": "20-13"
         },
         {
           "name": "Vikings ML",
