@@ -58,7 +58,8 @@
           "team": "SEA",
           "line": -3.5,
           "game": 2,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-7"
         }
       ],
       "result": "lost",
@@ -119,7 +120,8 @@
           "kind": "ml",
           "team": "SEA",
           "game": 2,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-7"
         }
       ],
       "result": "open",
@@ -196,7 +198,8 @@
           "kind": "ml",
           "team": "SEA",
           "game": 2,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-7"
         },
         {
           "name": "Vikings ML",
