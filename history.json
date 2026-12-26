@@ -22,13 +22,13 @@
           "kind": "ml",
           "team": "DEN",
           "game": 0,
-          "result": "pending",
-          "value": "99-84"
+          "result": "hit",
+          "value": "116-108"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 20,
+      "final": true
     },
     {
       "id": "2026-12-25-lar-sea-sgp",
