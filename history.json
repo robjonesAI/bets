@@ -1,6 +1,50 @@
 {
   "bets": [
     {
+      "id": "2026-12-26-ind-min-2team",
+      "title": "2-team parlay",
+      "stake": 5,
+      "odds": "+479",
+      "toWin": 23.93,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873145",
+          "away": "CIN",
+          "home": "IND",
+          "name": "Bengals @ Colts",
+          "start": "2026-12-26T21:30:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873147",
+          "away": "WSH",
+          "home": "MIN",
+          "name": "Commanders @ Vikings",
+          "start": "2026-12-27T01:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Colts ML",
+          "kind": "ml",
+          "team": "IND",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Vikings ML",
+          "kind": "ml",
+          "team": "MIN",
+          "game": 1,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-25-den-gs-ml",
       "title": "Single (live)",
       "stake": 20,
