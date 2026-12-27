@@ -1,6 +1,52 @@
 {
   "bets": [
     {
+      "id": "2026-12-27-lv-sf-parlay",
+      "title": "2-team parlay",
+      "stake": 10,
+      "odds": "+230",
+      "toWin": 22.95,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873152",
+          "away": "TEN",
+          "home": "LV",
+          "name": "Titans @ Raiders",
+          "start": "2026-12-27T21:05:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873153",
+          "away": "SF",
+          "home": "KC",
+          "name": "49ers @ Chiefs",
+          "start": "2026-12-27T21:25:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Raiders -2.5",
+          "kind": "spread",
+          "team": "LV",
+          "line": -2.5,
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "49ers -2",
+          "kind": "spread",
+          "team": "SF",
+          "line": -2,
+          "game": 1,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-27-ari-mia-sgp",
       "title": "6-leg SGP+",
       "stake": 10,
@@ -31,7 +77,7 @@
           "team": "ARI",
           "game": 0,
           "result": "pending",
-          "value": "16-21"
+          "value": "16-31"
         },
         {
           "name": "Beck 207.5+ pass yds",
@@ -61,7 +107,7 @@
           "team": "MIA",
           "game": 1,
           "result": "pending",
-          "value": "10-12"
+          "value": "10-19"
         },
         {
           "name": "Willis 191.5+ pass yds",
@@ -129,7 +175,7 @@
           "team": "NO",
           "game": 0,
           "result": "pending",
-          "value": "21-16"
+          "value": "31-16"
         },
         {
           "name": "Panthers ML",
