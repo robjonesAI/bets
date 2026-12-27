@@ -52,6 +52,81 @@
           "game": 2
         }
       ]
+    },
+    {
+      "id": "2026-12-27-ari-mia-sgp",
+      "title": "6-leg SGP+",
+      "stake": 10,
+      "odds": "+17238",
+      "toWin": 1723.75,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873148",
+          "away": "ARI",
+          "home": "NO",
+          "name": "Cardinals @ Saints",
+          "start": "2026-12-27T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873150",
+          "away": "LAC",
+          "home": "MIA",
+          "name": "Chargers @ Dolphins",
+          "start": "2026-12-27T18:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Cardinals ML",
+          "kind": "ml",
+          "team": "ARI",
+          "game": 0
+        },
+        {
+          "name": "Beck 207.5+ pass yds",
+          "kind": "stat",
+          "team": "ARI",
+          "player": "Beck",
+          "group": "passing",
+          "label": "YDS",
+          "need": 208,
+          "show": "207.5",
+          "game": 0
+        },
+        {
+          "name": "McBride TD",
+          "kind": "td",
+          "team": "ARI",
+          "player": "McBride",
+          "game": 0
+        },
+        {
+          "name": "Dolphins ML",
+          "kind": "ml",
+          "team": "MIA",
+          "game": 1
+        },
+        {
+          "name": "Willis 191.5+ pass yds",
+          "kind": "stat",
+          "team": "MIA",
+          "player": "Willis",
+          "group": "passing",
+          "label": "YDS",
+          "need": 192,
+          "show": "191.5",
+          "game": 1
+        },
+        {
+          "name": "Gordon TD",
+          "kind": "td",
+          "team": "MIA",
+          "player": "Gordon",
+          "game": 1
+        }
+      ]
     }
   ],
   "boardOnly": []
