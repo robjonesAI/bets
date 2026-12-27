@@ -31,7 +31,8 @@
           "team": "LV",
           "line": -2.5,
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "3-0"
         },
         {
           "name": "49ers -2",
@@ -39,7 +40,8 @@
           "team": "SF",
           "line": -2,
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         }
       ],
       "result": "open",
@@ -76,8 +78,8 @@
           "kind": "ml",
           "team": "ARI",
           "game": 0,
-          "result": "pending",
-          "value": "16-31"
+          "result": "miss",
+          "value": "16-41"
         },
         {
           "name": "Beck 207.5+ pass yds",
@@ -89,8 +91,8 @@
           "need": 208,
           "show": "207.5",
           "game": 0,
-          "result": "pending",
-          "value": "129 YDS"
+          "result": "miss",
+          "value": "146 YDS"
         },
         {
           "name": "McBride TD",
@@ -98,7 +100,7 @@
           "team": "ARI",
           "player": "McBride",
           "game": 0,
-          "result": "pending",
+          "result": "miss",
           "value": "0 TD"
         },
         {
@@ -106,8 +108,8 @@
           "kind": "ml",
           "team": "MIA",
           "game": 1,
-          "result": "pending",
-          "value": "13-19"
+          "result": "miss",
+          "value": "20-22"
         },
         {
           "name": "Willis 191.5+ pass yds",
@@ -119,8 +121,8 @@
           "need": 192,
           "show": "191.5",
           "game": 1,
-          "result": "pending",
-          "value": "130 YDS"
+          "result": "hit",
+          "value": "233 YDS"
         },
         {
           "name": "Gordon TD",
@@ -132,9 +134,9 @@
           "value": "1 TD"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -10,
+      "final": true
     },
     {
       "id": "2026-12-27-no-car-cle-parlay",
@@ -174,16 +176,16 @@
           "kind": "ml",
           "team": "NO",
           "game": 0,
-          "result": "pending",
-          "value": "31-16"
+          "result": "hit",
+          "value": "41-16"
         },
         {
           "name": "Panthers ML",
           "kind": "ml",
           "team": "CAR",
           "game": 1,
-          "result": "pending",
-          "value": "10-0"
+          "result": "hit",
+          "value": "16-6"
         },
         {
           "name": "Browns ML",
@@ -191,7 +193,7 @@
           "team": "CLE",
           "game": 2,
           "result": "pending",
-          "value": "6-20"
+          "value": "20-20"
         }
       ],
       "result": "open",
@@ -557,13 +559,13 @@
           "kind": "ml",
           "team": "CAR",
           "game": 4,
-          "result": "pending",
-          "value": "10-0"
+          "result": "hit",
+          "value": "16-6"
         }
       ],
       "result": "lost",
       "profit": -15,
-      "final": false
+      "final": true
     },
     {
       "id": "2026-12-24-hou-phi-sgp",
