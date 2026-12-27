@@ -22,13 +22,13 @@
           "kind": "ml",
           "team": "MIN",
           "game": 0,
-          "result": "pending",
+          "result": "miss",
           "value": "10-17"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -5,
+      "final": true
     },
     {
       "id": "2026-12-26-ind-min-2team",
@@ -68,13 +68,13 @@
           "kind": "ml",
           "team": "MIN",
           "game": 1,
-          "result": "pending",
+          "result": "miss",
           "value": "10-17"
         }
       ],
       "result": "lost",
       "profit": -5,
-      "final": false
+      "final": true
     },
     {
       "id": "2026-12-25-den-gs-ml",
@@ -351,7 +351,7 @@
           "kind": "ml",
           "team": "MIN",
           "game": 3,
-          "result": "pending",
+          "result": "miss",
           "value": "10-17"
         },
         {
@@ -362,8 +362,8 @@
           "result": "pending"
         }
       ],
-      "result": "open",
-      "profit": 0,
+      "result": "lost",
+      "profit": -15,
       "final": false
     },
     {
