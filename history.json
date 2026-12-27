@@ -1,6 +1,72 @@
 {
   "bets": [
     {
+      "id": "2026-12-27-jax-dal-sgp",
+      "title": "4-leg SGP",
+      "stake": 10,
+      "odds": "+270",
+      "toWin": 27.02,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873154",
+          "away": "JAX",
+          "home": "DAL",
+          "name": "Jaguars @ Cowboys",
+          "start": "2026-12-28T01:20:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Tuten TD",
+          "kind": "td",
+          "team": "JAX",
+          "player": "Tuten",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Prescott 249.5+ pass yds",
+          "kind": "stat",
+          "team": "DAL",
+          "player": "Prescott",
+          "group": "passing",
+          "label": "YDS",
+          "need": 250,
+          "show": "249.5",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Tuten 60+ rush yds",
+          "kind": "stat",
+          "team": "JAX",
+          "player": "Tuten",
+          "group": "rushing",
+          "label": "YDS",
+          "need": 60,
+          "show": "60",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Lamb 71.5+ rec yds",
+          "kind": "stat",
+          "team": "DAL",
+          "player": "Lamb",
+          "group": "receiving",
+          "label": "YDS",
+          "need": 72,
+          "show": "71.5",
+          "game": 0,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-27-lv-sf-parlay",
       "title": "2-team parlay",
       "stake": 10,
@@ -32,7 +98,7 @@
           "line": -2.5,
           "game": 0,
           "result": "pending",
-          "value": "10-0"
+          "value": "13-0"
         },
         {
           "name": "49ers -2",
@@ -41,7 +107,7 @@
           "line": -2,
           "game": 1,
           "result": "pending",
-          "value": "3-0"
+          "value": "6-6"
         }
       ],
       "result": "open",
