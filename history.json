@@ -30,8 +30,8 @@
           "kind": "ml",
           "team": "IND",
           "game": 0,
-          "result": "pending",
-          "value": "16-34"
+          "result": "miss",
+          "value": "23-41"
         },
         {
           "name": "Vikings ML",
@@ -41,8 +41,8 @@
           "result": "pending"
         }
       ],
-      "result": "open",
-      "profit": 0,
+      "result": "lost",
+      "profit": -5,
       "final": false
     },
     {
