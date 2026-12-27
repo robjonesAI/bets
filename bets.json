@@ -1,43 +1,19 @@
 {
   "bets": [
     {
-      "id": "2026-12-25-nfl-5team",
-      "title": "5-team parlay",
-      "stake": 15,
-      "odds": "+668",
-      "toWin": 100.15,
+      "id": "2026-12-27-no-car-cle-parlay",
+      "title": "3-team parlay",
+      "stake": 7,
+      "odds": "+370",
+      "toWin": 25.92,
       "games": [
         {
           "league": "nfl",
-          "event": "401873141",
-          "away": "GB",
-          "home": "CHI",
-          "name": "Packers @ Bears",
-          "start": "2026-12-25T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873142",
-          "away": "BUF",
-          "home": "DEN",
-          "name": "Bills @ Broncos",
-          "start": "2026-12-25T21:30:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873143",
-          "away": "LAR",
-          "home": "SEA",
-          "name": "Rams @ Seahawks",
-          "start": "2026-12-26T01:15:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873147",
-          "away": "WSH",
-          "home": "MIN",
-          "name": "Commanders @ Vikings",
-          "start": "2026-12-27T01:00:00Z"
+          "event": "401873148",
+          "away": "ARI",
+          "home": "NO",
+          "name": "Cardinals @ Saints",
+          "start": "2026-12-27T18:00:00Z"
         },
         {
           "league": "nfl",
@@ -46,131 +22,37 @@
           "home": "PIT",
           "name": "Panthers @ Steelers",
           "start": "2026-12-27T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873149",
+          "away": "CLE",
+          "home": "BAL",
+          "name": "Browns @ Ravens",
+          "start": "2026-12-27T18:00:00Z"
         }
       ],
       "legs": [
         {
-          "name": "Bears ML",
+          "name": "Saints ML",
           "kind": "ml",
-          "team": "CHI",
+          "team": "NO",
           "game": 0
-        },
-        {
-          "name": "Bills ML",
-          "kind": "ml",
-          "team": "BUF",
-          "game": 1
-        },
-        {
-          "name": "Seahawks ML",
-          "kind": "ml",
-          "team": "SEA",
-          "game": 2
-        },
-        {
-          "name": "Vikings ML",
-          "kind": "ml",
-          "team": "MIN",
-          "game": 3
         },
         {
           "name": "Panthers ML",
           "kind": "ml",
           "team": "CAR",
-          "game": 4
-        }
-      ]
-    },
-    {
-      "id": "2026-12-26-ind-min-2team",
-      "title": "2-team parlay",
-      "stake": 5,
-      "odds": "+479",
-      "toWin": 23.93,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873145",
-          "away": "CIN",
-          "home": "IND",
-          "name": "Bengals @ Colts",
-          "start": "2026-12-26T21:30:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873147",
-          "away": "WSH",
-          "home": "MIN",
-          "name": "Commanders @ Vikings",
-          "start": "2026-12-27T01:00:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Colts ML",
-          "kind": "ml",
-          "team": "IND",
-          "game": 0
-        },
-        {
-          "name": "Vikings ML",
-          "kind": "ml",
-          "team": "MIN",
           "game": 1
-        }
-      ]
-    },
-    {
-      "id": "2026-12-26-min-ml-live",
-      "title": "Single (live)",
-      "stake": 5,
-      "odds": "+190",
-      "toWin": 9.5,
-      "games": [
+        },
         {
-          "league": "nfl",
-          "event": "401873147",
-          "away": "WSH",
-          "home": "MIN",
-          "name": "Commanders @ Vikings",
-          "start": "2026-12-27T01:00:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Vikings ML",
+          "name": "Browns ML",
           "kind": "ml",
-          "team": "MIN",
-          "game": 0
+          "team": "CLE",
+          "game": 2
         }
       ]
     }
   ],
-  "boardOnly": [
-    {
-      "id": "2026-12-25-den-gs-ml",
-      "title": "Single (live)",
-      "stake": 20,
-      "odds": "+100",
-      "toWin": 20,
-      "games": [
-        {
-          "league": "nba",
-          "event": "401909101",
-          "away": "DEN",
-          "home": "GS",
-          "name": "Nuggets @ Warriors",
-          "start": "2026-12-26T03:30:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Nuggets ML",
-          "kind": "ml",
-          "team": "DEN",
-          "game": 0
-        }
-      ]
-    }
-  ]
+  "boardOnly": []
 }
