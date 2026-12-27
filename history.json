@@ -44,7 +44,7 @@
           "show": "207.5",
           "game": 0,
           "result": "pending",
-          "value": "119 YDS"
+          "value": "123 YDS"
         },
         {
           "name": "McBride TD",
@@ -61,7 +61,7 @@
           "team": "MIA",
           "game": 1,
           "result": "pending",
-          "value": "7-12"
+          "value": "10-12"
         },
         {
           "name": "Willis 191.5+ pass yds",
@@ -74,7 +74,7 @@
           "show": "191.5",
           "game": 1,
           "result": "pending",
-          "value": "76 YDS"
+          "value": "110 YDS"
         },
         {
           "name": "Gordon TD",
@@ -137,7 +137,7 @@
           "team": "CAR",
           "game": 1,
           "result": "pending",
-          "value": "7-0"
+          "value": "10-0"
         },
         {
           "name": "Browns ML",
@@ -145,7 +145,7 @@
           "team": "CLE",
           "game": 2,
           "result": "pending",
-          "value": "6-13"
+          "value": "6-20"
         }
       ],
       "result": "open",
@@ -512,7 +512,7 @@
           "team": "CAR",
           "game": 4,
           "result": "pending",
-          "value": "7-0"
+          "value": "10-0"
         }
       ],
       "result": "lost",
