@@ -1,6 +1,65 @@
 {
   "bets": [
     {
+      "id": "2026-12-27-no-car-cle-parlay",
+      "title": "3-team parlay",
+      "stake": 7,
+      "odds": "+370",
+      "toWin": 25.92,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873148",
+          "away": "ARI",
+          "home": "NO",
+          "name": "Cardinals @ Saints",
+          "start": "2026-12-27T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873144",
+          "away": "CAR",
+          "home": "PIT",
+          "name": "Panthers @ Steelers",
+          "start": "2026-12-27T18:00:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873149",
+          "away": "CLE",
+          "home": "BAL",
+          "name": "Browns @ Ravens",
+          "start": "2026-12-27T18:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Saints ML",
+          "kind": "ml",
+          "team": "NO",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Panthers ML",
+          "kind": "ml",
+          "team": "CAR",
+          "game": 1,
+          "result": "pending"
+        },
+        {
+          "name": "Browns ML",
+          "kind": "ml",
+          "team": "CLE",
+          "game": 2,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-26-min-ml-live",
       "title": "Single (live)",
       "stake": 5,
