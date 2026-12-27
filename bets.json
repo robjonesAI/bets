@@ -119,6 +119,31 @@
           "game": 1
         }
       ]
+    },
+    {
+      "id": "2026-12-26-min-ml-live",
+      "title": "Single (live)",
+      "stake": 5,
+      "odds": "+190",
+      "toWin": 9.5,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873147",
+          "away": "WSH",
+          "home": "MIN",
+          "name": "Commanders @ Vikings",
+          "start": "2026-12-27T01:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Vikings ML",
+          "kind": "ml",
+          "team": "MIN",
+          "game": 0
+        }
+      ]
     }
   ],
   "boardOnly": [
