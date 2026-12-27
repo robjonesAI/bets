@@ -38,7 +38,8 @@
           "kind": "ml",
           "team": "MIN",
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "7-0"
         }
       ],
       "result": "lost",
@@ -320,7 +321,8 @@
           "kind": "ml",
           "team": "MIN",
           "game": 3,
-          "result": "pending"
+          "result": "pending",
+          "value": "7-0"
         },
         {
           "name": "Panthers ML",
