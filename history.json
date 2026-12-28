@@ -97,7 +97,7 @@
           "team": "LV",
           "line": -2.5,
           "game": 0,
-          "result": "pending",
+          "result": "hit",
           "value": "16-10"
         },
         {
@@ -106,13 +106,13 @@
           "team": "SF",
           "line": -2,
           "game": 1,
-          "result": "pending",
+          "result": "miss",
           "value": "9-20"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -10,
+      "final": true
     },
     {
       "id": "2026-12-27-ari-mia-sgp",
