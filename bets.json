@@ -227,6 +227,31 @@
           "game": 0
         }
       ]
+    },
+    {
+      "id": "2026-12-27-jax-ml-live",
+      "title": "Jaguars ML (live)",
+      "stake": 50,
+      "odds": "-205",
+      "toWin": 24.39,
+      "games": [
+        {
+          "league": "nfl",
+          "event": "401873154",
+          "away": "JAX",
+          "home": "DAL",
+          "name": "Jaguars @ Cowboys",
+          "start": "2026-12-28T01:20:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Jaguars ML",
+          "kind": "ml",
+          "team": "JAX",
+          "game": 0
+        }
+      ]
     }
   ],
   "boardOnly": []
