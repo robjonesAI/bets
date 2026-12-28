@@ -37,7 +37,7 @@
           "show": "249.5",
           "game": 0,
           "result": "pending",
-          "value": "136 YDS"
+          "value": "208 YDS"
         },
         {
           "name": "Tuten 60+ rush yds",
@@ -50,7 +50,7 @@
           "show": "60",
           "game": 0,
           "result": "pending",
-          "value": "36 YDS"
+          "value": "53 YDS"
         },
         {
           "name": "Lamb 71.5+ rec yds",
@@ -62,8 +62,8 @@
           "need": 72,
           "show": "71.5",
           "game": 0,
-          "result": "pending",
-          "value": "65 YDS"
+          "result": "hit",
+          "value": "72 YDS"
         }
       ],
       "result": "open",
@@ -93,7 +93,7 @@
           "team": "JAX",
           "game": 0,
           "result": "pending",
-          "value": "20-17"
+          "value": "20-24"
         }
       ],
       "result": "open",
