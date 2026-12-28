@@ -37,7 +37,7 @@
           "show": "249.5",
           "game": 0,
           "result": "pending",
-          "value": "45 YDS"
+          "value": "123 YDS"
         },
         {
           "name": "Tuten 60+ rush yds",
@@ -50,7 +50,7 @@
           "show": "60",
           "game": 0,
           "result": "pending",
-          "value": "28 YDS"
+          "value": "36 YDS"
         },
         {
           "name": "Lamb 71.5+ rec yds",
@@ -63,7 +63,7 @@
           "show": "71.5",
           "game": 0,
           "result": "pending",
-          "value": "8 YDS"
+          "value": "65 YDS"
         }
       ],
       "result": "open",
