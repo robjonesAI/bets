@@ -23,7 +23,8 @@
           "team": "JAX",
           "player": "Tuten",
           "game": 0,
-          "result": "pending"
+          "result": "hit",
+          "value": "1 TD"
         },
         {
           "name": "Prescott 249.5+ pass yds",
@@ -35,7 +36,8 @@
           "need": 250,
           "show": "249.5",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "45 YDS"
         },
         {
           "name": "Tuten 60+ rush yds",
@@ -47,7 +49,8 @@
           "need": 60,
           "show": "60",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "28 YDS"
         },
         {
           "name": "Lamb 71.5+ rec yds",
@@ -59,7 +62,8 @@
           "need": 72,
           "show": "71.5",
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "8 YDS"
         }
       ],
       "result": "open",
