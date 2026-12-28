@@ -36,8 +36,8 @@
           "need": 250,
           "show": "249.5",
           "game": 0,
-          "result": "pending",
-          "value": "208 YDS"
+          "result": "hit",
+          "value": "287 YDS"
         },
         {
           "name": "Tuten 60+ rush yds",
@@ -49,8 +49,8 @@
           "need": 60,
           "show": "60",
           "game": 0,
-          "result": "pending",
-          "value": "53 YDS"
+          "result": "miss",
+          "value": "55 YDS"
         },
         {
           "name": "Lamb 71.5+ rec yds",
@@ -66,9 +66,9 @@
           "value": "72 YDS"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -10,
+      "final": true
     },
     {
       "id": "2026-12-27-jax-ml-live",
@@ -92,13 +92,13 @@
           "kind": "ml",
           "team": "JAX",
           "game": 0,
-          "result": "pending",
-          "value": "20-24"
+          "result": "hit",
+          "value": "30-24"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 24.39,
+      "final": true
     },
     {
       "id": "2026-12-27-lv-sf-parlay",
