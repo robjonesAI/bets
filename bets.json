@@ -1,254 +1,27 @@
 {
   "bets": [
     {
-      "id": "2026-12-27-no-car-cle-parlay",
-      "title": "3-team parlay",
-      "stake": 7,
-      "odds": "+370",
-      "toWin": 25.92,
+      "id": "2026-12-29-ore-spread",
+      "title": "Oregon -6",
+      "stake": 13,
+      "odds": "-127",
+      "toWin": 10.24,
       "games": [
         {
-          "league": "nfl",
-          "event": "401873148",
-          "away": "ARI",
-          "home": "NO",
-          "name": "Cardinals @ Saints",
-          "start": "2026-12-27T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873144",
-          "away": "CAR",
-          "home": "PIT",
-          "name": "Panthers @ Steelers",
-          "start": "2026-12-27T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873149",
-          "away": "CLE",
-          "home": "BAL",
-          "name": "Browns @ Ravens",
-          "start": "2026-12-27T18:00:00Z"
+          "league": "college-football",
+          "event": "401874426",
+          "away": "HOU",
+          "home": "ORE",
+          "name": "Houston @ Oregon",
+          "start": "2026-12-30T02:00:00Z"
         }
       ],
       "legs": [
         {
-          "name": "Saints ML",
-          "kind": "ml",
-          "team": "NO",
-          "game": 0
-        },
-        {
-          "name": "Panthers ML",
-          "kind": "ml",
-          "team": "CAR",
-          "game": 1
-        },
-        {
-          "name": "Browns ML",
-          "kind": "ml",
-          "team": "CLE",
-          "game": 2
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-ari-mia-sgp",
-      "title": "6-leg SGP+",
-      "stake": 10,
-      "odds": "+17238",
-      "toWin": 1723.75,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873148",
-          "away": "ARI",
-          "home": "NO",
-          "name": "Cardinals @ Saints",
-          "start": "2026-12-27T18:00:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873150",
-          "away": "LAC",
-          "home": "MIA",
-          "name": "Chargers @ Dolphins",
-          "start": "2026-12-27T18:00:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Cardinals ML",
-          "kind": "ml",
-          "team": "ARI",
-          "game": 0
-        },
-        {
-          "name": "Beck 207.5+ pass yds",
-          "kind": "stat",
-          "team": "ARI",
-          "player": "Beck",
-          "group": "passing",
-          "label": "YDS",
-          "need": 208,
-          "show": "207.5",
-          "game": 0
-        },
-        {
-          "name": "McBride TD",
-          "kind": "td",
-          "team": "ARI",
-          "player": "McBride",
-          "game": 0
-        },
-        {
-          "name": "Dolphins ML",
-          "kind": "ml",
-          "team": "MIA",
-          "game": 1
-        },
-        {
-          "name": "Willis 191.5+ pass yds",
-          "kind": "stat",
-          "team": "MIA",
-          "player": "Willis",
-          "group": "passing",
-          "label": "YDS",
-          "need": 192,
-          "show": "191.5",
-          "game": 1
-        },
-        {
-          "name": "Gordon TD",
-          "kind": "td",
-          "team": "MIA",
-          "player": "Gordon",
-          "game": 1
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-lv-sf-parlay",
-      "title": "2-team parlay",
-      "stake": 10,
-      "odds": "+230",
-      "toWin": 22.95,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873152",
-          "away": "TEN",
-          "home": "LV",
-          "name": "Titans @ Raiders",
-          "start": "2026-12-27T21:05:00Z"
-        },
-        {
-          "league": "nfl",
-          "event": "401873153",
-          "away": "SF",
-          "home": "KC",
-          "name": "49ers @ Chiefs",
-          "start": "2026-12-27T21:25:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Raiders -2.5",
+          "name": "Oregon -6",
           "kind": "spread",
-          "team": "LV",
-          "line": -2.5,
-          "game": 0
-        },
-        {
-          "name": "49ers -2",
-          "kind": "spread",
-          "team": "SF",
-          "line": -2,
-          "game": 1
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-jax-dal-sgp",
-      "title": "4-leg SGP",
-      "stake": 10,
-      "odds": "+270",
-      "toWin": 27.02,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873154",
-          "away": "JAX",
-          "home": "DAL",
-          "name": "Jaguars @ Cowboys",
-          "start": "2026-12-28T01:20:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Tuten TD",
-          "kind": "td",
-          "team": "JAX",
-          "player": "Tuten",
-          "game": 0
-        },
-        {
-          "name": "Prescott 249.5+ pass yds",
-          "kind": "stat",
-          "team": "DAL",
-          "player": "Prescott",
-          "group": "passing",
-          "label": "YDS",
-          "need": 250,
-          "show": "249.5",
-          "game": 0
-        },
-        {
-          "name": "Tuten 60+ rush yds",
-          "kind": "stat",
-          "team": "JAX",
-          "player": "Tuten",
-          "group": "rushing",
-          "label": "YDS",
-          "need": 60,
-          "show": "60",
-          "game": 0
-        },
-        {
-          "name": "Lamb 71.5+ rec yds",
-          "kind": "stat",
-          "team": "DAL",
-          "player": "Lamb",
-          "group": "receiving",
-          "label": "YDS",
-          "need": 72,
-          "show": "71.5",
-          "game": 0
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-jax-ml-live",
-      "title": "Jaguars ML (live)",
-      "stake": 50,
-      "odds": "-205",
-      "toWin": 24.39,
-      "games": [
-        {
-          "league": "nfl",
-          "event": "401873154",
-          "away": "JAX",
-          "home": "DAL",
-          "name": "Jaguars @ Cowboys",
-          "start": "2026-12-28T01:20:00Z"
-        }
-      ],
-      "legs": [
-        {
-          "name": "Jaguars ML",
-          "kind": "ml",
-          "team": "JAX",
+          "team": "ORE",
+          "line": -6,
           "game": 0
         }
       ]
