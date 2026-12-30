@@ -1,6 +1,36 @@
 {
   "bets": [
     {
+      "id": "2026-12-29-ore-spread",
+      "title": "Oregon -6",
+      "stake": 13,
+      "odds": "-127",
+      "toWin": 10.24,
+      "games": [
+        {
+          "league": "college-football",
+          "event": "401874426",
+          "away": "HOU",
+          "home": "ORE",
+          "name": "Houston @ Oregon",
+          "start": "2026-12-30T02:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Oregon -6",
+          "kind": "spread",
+          "team": "ORE",
+          "line": -6,
+          "game": 0,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-27-jax-dal-sgp",
       "title": "4-leg SGP",
       "stake": 10,
