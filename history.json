@@ -23,13 +23,13 @@
           "team": "ORE",
           "line": -6,
           "game": 0,
-          "result": "pending",
-          "value": "24-16"
+          "result": "hit",
+          "value": "38-16"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 10.24,
+      "final": true
     },
     {
       "id": "2026-12-27-jax-dal-sgp",
