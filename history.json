@@ -23,7 +23,8 @@
           "team": "ORE",
           "line": -6,
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "10-3"
         }
       ],
       "result": "open",
