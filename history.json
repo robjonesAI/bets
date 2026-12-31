@@ -1,6 +1,67 @@
 {
   "bets": [
     {
+      "id": "2026-12-31-miss-bay-bal-parlay",
+      "title": "3-leg parlay",
+      "stake": 9.13,
+      "odds": "+384",
+      "toWin": 35.06,
+      "games": [
+        {
+          "league": "college-football",
+          "event": "401874430",
+          "away": "USC",
+          "home": "MISS",
+          "name": "USC vs Ole Miss",
+          "start": "2026-12-31T20:45:00Z"
+        },
+        {
+          "league": "college-football",
+          "event": "401874431",
+          "away": "BAY",
+          "home": "MIZ",
+          "name": "Baylor vs Missouri",
+          "start": "2027-01-01T00:30:00Z"
+        },
+        {
+          "league": "nfl",
+          "event": "401873156",
+          "away": "BAL",
+          "home": "CIN",
+          "name": "Ravens @ Bengals",
+          "start": "2027-01-01T01:15:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "Ole Miss ML",
+          "kind": "ml",
+          "team": "MISS",
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Baylor +4",
+          "kind": "spread",
+          "team": "BAY",
+          "line": 4,
+          "game": 1,
+          "result": "pending"
+        },
+        {
+          "name": "Ravens +11",
+          "kind": "spread",
+          "team": "BAL",
+          "line": 11,
+          "game": 2,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2026-12-29-ore-spread",
       "title": "Oregon -6",
       "stake": 13,
