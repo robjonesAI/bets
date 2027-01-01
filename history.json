@@ -38,7 +38,7 @@
           "kind": "ml",
           "team": "MISS",
           "game": 0,
-          "result": "pending",
+          "result": "hit",
           "value": "35-24"
         },
         {
@@ -47,7 +47,8 @@
           "team": "BAY",
           "line": 4,
           "game": 1,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         },
         {
           "name": "Ravens +11",
