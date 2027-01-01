@@ -1,56 +1,56 @@
 {
   "bets": [
     {
-      "id": "2026-12-31-miss-bay-bal-parlay",
+      "id": "2027-01-01-iowa-byu-tex-parlay",
       "title": "3-leg parlay",
-      "stake": 9.13,
-      "odds": "+384",
-      "toWin": 35.06,
+      "stake": 15,
+      "odds": "+457",
+      "toWin": 68.58,
       "games": [
         {
           "league": "college-football",
-          "event": "401874430",
-          "away": "USC",
-          "home": "MISS",
-          "name": "USC vs Ole Miss",
-          "start": "2026-12-31T20:45:00Z"
+          "event": "401874320",
+          "away": "IOWA",
+          "home": "ND",
+          "name": "Iowa vs Notre Dame",
+          "start": "2027-01-01T17:00:00Z"
         },
         {
           "league": "college-football",
-          "event": "401874431",
-          "away": "BAY",
-          "home": "MIZ",
-          "name": "Baylor vs Missouri",
-          "start": "2027-01-01T00:30:00Z"
+          "event": "401874342",
+          "away": "BYU",
+          "home": "UGA",
+          "name": "BYU vs Georgia",
+          "start": "2027-01-01T21:00:00Z"
         },
         {
-          "league": "nfl",
-          "event": "401873156",
-          "away": "BAL",
-          "home": "CIN",
-          "name": "Ravens @ Bengals",
-          "start": "2027-01-01T01:15:00Z"
+          "league": "college-football",
+          "event": "401874321",
+          "away": "TEX",
+          "home": "WAKE",
+          "name": "Texas vs Wake Forest",
+          "start": "2027-01-02T01:00:00Z"
         }
       ],
       "legs": [
         {
-          "name": "Ole Miss ML",
-          "kind": "ml",
-          "team": "MISS",
+          "name": "Iowa +10.5",
+          "kind": "spread",
+          "team": "IOWA",
+          "line": 10.5,
           "game": 0
         },
         {
-          "name": "Baylor +4",
+          "name": "BYU +17.5",
           "kind": "spread",
-          "team": "BAY",
-          "line": 4,
+          "team": "BYU",
+          "line": 17.5,
           "game": 1
         },
         {
-          "name": "Ravens +11",
-          "kind": "spread",
-          "team": "BAL",
-          "line": 11,
+          "name": "Texas ML",
+          "kind": "ml",
+          "team": "TEX",
           "game": 2
         }
       ]
