@@ -1,6 +1,45 @@
 {
   "bets": [
     {
+      "id": "2027-01-01-byu-uga-sgp",
+      "title": "2-leg SGP",
+      "stake": 10,
+      "odds": "+246",
+      "toWin": 24.62,
+      "games": [
+        {
+          "league": "college-football",
+          "event": "401874342",
+          "away": "BYU",
+          "home": "UGA",
+          "name": "BYU vs Georgia",
+          "start": "2027-01-01T21:00:00Z"
+        }
+      ],
+      "legs": [
+        {
+          "name": "BYU +18.5",
+          "kind": "spread",
+          "team": "BYU",
+          "line": 18.5,
+          "game": 0,
+          "result": "pending"
+        },
+        {
+          "name": "Over 49 total",
+          "kind": "total",
+          "side": "over",
+          "line": 49,
+          "show": "49",
+          "game": 0,
+          "result": "pending"
+        }
+      ],
+      "result": "open",
+      "profit": 0,
+      "final": false
+    },
+    {
       "id": "2027-01-01-iowa-byu-tex-parlay",
       "title": "3-leg parlay",
       "stake": 15,
@@ -29,7 +68,7 @@
           "away": "TEX",
           "home": "WAKE",
           "name": "Texas vs Wake Forest",
-          "start": "2027-01-02T01:00:00Z"
+          "start": "2027-01-02T21:00:00Z"
         }
       ],
       "legs": [
@@ -40,7 +79,7 @@
           "line": 10.5,
           "game": 0,
           "result": "pending",
-          "value": "21-28"
+          "value": "21-34"
         },
         {
           "name": "BYU +17.5",
