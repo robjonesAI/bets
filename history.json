@@ -47,7 +47,7 @@
           "team": "BAY",
           "line": 4,
           "game": 1,
-          "result": "pending",
+          "result": "hit",
           "value": "28-31"
         },
         {
@@ -56,13 +56,13 @@
           "team": "BAL",
           "line": 11,
           "game": 2,
-          "result": "pending",
-          "value": "27-23"
+          "result": "hit",
+          "value": "30-37"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "won",
+      "profit": 35.06,
+      "final": true
     },
     {
       "id": "2026-12-29-ore-spread",
