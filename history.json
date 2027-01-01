@@ -39,7 +39,8 @@
           "team": "IOWA",
           "line": 10.5,
           "game": 0,
-          "result": "pending"
+          "result": "pending",
+          "value": "0-0"
         },
         {
           "name": "BYU +17.5",
