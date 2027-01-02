@@ -24,7 +24,7 @@
           "line": 18.5,
           "game": 0,
           "result": "pending",
-          "value": "7-17"
+          "value": "7-24"
         },
         {
           "name": "Over 49 total",
@@ -34,7 +34,7 @@
           "show": "49",
           "game": 0,
           "result": "pending",
-          "value": "24"
+          "value": "31"
         }
       ],
       "result": "open",
@@ -90,7 +90,7 @@
           "line": 17.5,
           "game": 1,
           "result": "pending",
-          "value": "7-17"
+          "value": "7-24"
         },
         {
           "name": "Texas ML",
