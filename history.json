@@ -23,8 +23,8 @@
           "team": "BYU",
           "line": 18.5,
           "game": 0,
-          "result": "pending",
-          "value": "7-24"
+          "result": "hit",
+          "value": "15-31"
         },
         {
           "name": "Over 49 total",
@@ -33,13 +33,13 @@
           "line": 49,
           "show": "49",
           "game": 0,
-          "result": "pending",
-          "value": "31"
+          "result": "miss",
+          "value": "46"
         }
       ],
-      "result": "open",
-      "profit": 0,
-      "final": false
+      "result": "lost",
+      "profit": -10,
+      "final": true
     },
     {
       "id": "2027-01-01-iowa-byu-tex-parlay",
@@ -89,8 +89,8 @@
           "team": "BYU",
           "line": 17.5,
           "game": 1,
-          "result": "pending",
-          "value": "7-24"
+          "result": "hit",
+          "value": "15-31"
         },
         {
           "name": "Texas ML",
